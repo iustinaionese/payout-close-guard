@@ -83,7 +83,7 @@ Each planted error also records its signed effect on the partner-payables tie-ou
 generator test proves that, in every market, the ledger minus the payouts system equals the
 sum of those effects exactly, so "unexplained: 0.00" is a real result, not a display.
 
-Two incident scenarios reuse the same month:
+Two test scenarios reuse the same month, each with one input broken on purpose:
 - an empty processor report: the API answers 200 OK with no rows, after a changed date filter;
 - a renamed ledger column: an upstream release renamed `debit_eur`.
 

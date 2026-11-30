@@ -203,8 +203,8 @@ export const DEFINITIONS = {
   // ------------------------------------------------------------------ Guard
   "guard.page": {
     title: "Guard",
-    what: "The checks that decide whether a run can be trusted, shown on this month's run and on two test runs with a broken input.",
-    how: "Switch between this month's run, a run whose processor report came back empty and a run where a column was renamed. The same checks run on all three.",
+    what: "The checks that decide whether a run can be trusted, shown on this month's run and on two test runs that break one input on purpose.",
+    how: "Switch between this month's run and the two test runs: in one the processor report was emptied, in the other a ledger column was renamed. The same checks run on all three; the test runs exist to show that the guard halts them.",
     why: "A job that only compares what it receives reports success on an empty or reshaped file. The guard makes green mean the inputs were complete and shaped as before.",
     source: ["src/guard/checks.ts"],
   },
@@ -230,8 +230,8 @@ export const DEFINITIONS = {
     source: ["src/pipeline/sources.ts", "src/connectors/psp-client.ts"],
   },
   "guard.naive": {
-    title: "A job without the guard",
-    what: "What a plain reconciliation job would have reported on the same input.",
+    title: "Without the guard, for comparison",
+    what: "What a plain reconciliation job would have reported on the same broken input. It did not run; it is shown only for comparison.",
     how: "It compares the processor report with the batch, counts the differences and reports SUCCESS when it finishes, without asking whether the input was complete.",
     why: "It shows the failure the guard prevents: a green status on an empty or reshaped file.",
     source: ["src/guard/checks.ts"],

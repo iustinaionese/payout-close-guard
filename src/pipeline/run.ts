@@ -72,7 +72,7 @@ export async function runClose(opts: RunOptions): Promise<RunBundle> {
     const bundle: RunBundle = {
       ...base,
       status: "halted",
-      guard: { pre, post: [], alerts: failed.map((c) => buildAlert(c, pre, raw, runId)) },
+      guard: { pre, post: [], alerts: failed.map((c) => buildAlert(c, pre, raw, runId, { month: CLOSE_MONTH, test: opts.scenario !== "normal" })) },
       naive: naiveReconcile(raw),
       totals: { payout_lines: raw.csv["payout_batch.csv"]?.records.length ?? 0, paid_lines: 0, matched_lines: 0, matched_pct: 0, exceptions: 0, by_source: {}, by_tier: { A: 0, B: 0, C: 0 }, ai_cases: 0, escalated_to_large: 0, to_human: 0, partners_paid_late: 0 },
       tieouts: [],

@@ -57,7 +57,7 @@ It proposes a category, an action from the list allowed for that category, a par
 
 ### 4. How do you prove a green run really worked?
 
-- **A job that only compares what it receives says SUCCESS on an empty processor report.** The guard halts the same input on G2 and G5; a renamed column halts on G3. Both incidents are in the demo, side by side with the green status a plain job would have reported.
+- **A job that only compares what it receives says SUCCESS on an empty processor report.** The guard halts the same input on G2 and G5; a renamed column halts on G3. Both are in the demo as test runs that break one input on purpose: what the guard did, and below it, for comparison, the green status a plain job would have reported.
 - **The tie-out has to reach 0.00:** ledger account 2100 minus the payouts system equals the sum of the itemized exceptions, per market, and the suspense account 2990 ties out on its own.
 - **An auditor can retrace the close:** the audit pack holds the inputs with their SHA-256 hashes, the rulebook and prompt versions, every decision and the event chain.
 - **Every model answer is recorded** by a hash of the exact request, so CI and the public demo replay the reviewed run without an API key.
@@ -102,7 +102,7 @@ npm run build:web && npm run serve  # the review interface on http://127.0.0.1:8
 ```
 
 - **Live model calls:** copy `.env.example` to `.env`, add an OpenRouter or Anthropic key, then run `npm run close -- --mode live`.
-- **The incidents:** `npm run close -- --scenario empty-psp-report` or `--scenario renamed-column`.
+- **The test runs:** `npm run close -- --scenario empty-psp-report` or `--scenario renamed-column`.
 - **Asking about the close from Claude:** `npm run mcp` is a read-only MCP server. A token decides the role and the markets, every call is logged, and names never leave it.
 
 ## Code map

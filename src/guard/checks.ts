@@ -109,15 +109,23 @@ const CAUSES: Record<string, { causes: string[]; steps: string[] }> = {
   G9: { causes: ["The processor changed its response format"], steps: ["Read the first invalid record and update the connector's schema with the payments team", "Re-run"] },
 };
 
-export function buildAlert(check: CheckResult, all: CheckResult[], raw: RawSources, runId: string): GuardAlert {
+/**
+ * The alert a halted run hands to the on-call owner. A test scenario breaks an input on
+ * purpose, so its alert says so: nobody should read it as a problem with the real close.
+ */
+export function buildAlert(check: CheckResult, all: CheckResult[], raw: RawSources, runId: string, run: { month: string; test: boolean }): GuardAlert {
   const c = CAUSES[check.id] ?? { causes: [], steps: [] };
+  const monthName = new Date(`${run.month}-01T00:00:00Z`).toLocaleString("en-GB", { month: "long", timeZone: "UTC" });
+  const opening = run.test
+    ? "In this test run, the close stopped before matching. One input was broken on purpose to test the guard; a run without the guard would have finished and reported success."
+    : `The ${monthName} close stopped before matching. A run without this check would have finished and reported success.`;
   return {
     id: `ALERT-${runId}-${check.id}`,
     created_at: new Date().toISOString(),
     severity: "critical",
     check_id: check.id,
-    title: `Close halted: ${check.label.toLowerCase()} failed`,
-    summary: `The November close stopped before matching. A run without this check would have finished and reported success. Nothing was booked and no partner balance was changed.`,
+    title: `Close halted: the check "${check.label}" failed`,
+    summary: `${opening} Nothing was booked and no partner balance was changed.`,
     expected: check.expected,
     observed: check.observed,
     inputs: raw.files.map((f) => ({ name: f.name, sha256: f.sha256.slice(0, 16), rows: f.rows })),

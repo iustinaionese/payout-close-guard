@@ -1,4 +1,4 @@
-import { IconAlert, IconCheck, IconShield, IconStop } from "../components/icons";
+import { IconAlert, IconCheck, IconInfo, IconShield, IconStop } from "../components/icons";
 import { InfoButton } from "../components/Info";
 import { Badge, Notice, Ok, PageTitle, Section, Segmented } from "../components/ui";
 import type { CheckResult, DefinitionId, GuardAlert, RunBundle } from "../lib/domain";
@@ -61,7 +61,7 @@ function ChecksTable({ checks, title, subtitle, info }: { checks: CheckResult[];
 
 const mentioned = (name: string, text: string) => text.includes(name.split(" (")[0] ?? name);
 
-function HandoffCard({ a }: { a: GuardAlert }) {
+function HandoffCard({ a, test = false }: { a: GuardAlert; test?: boolean }) {
   return (
     <article className="card overflow-hidden" aria-label={a.title}>
       <header className="flex flex-wrap items-center gap-2 border-b border-red-line bg-red-bg px-4 py-3 text-red-fg">
@@ -69,8 +69,13 @@ function HandoffCard({ a }: { a: GuardAlert }) {
         <Badge tone="red" size="md" className="uppercase">
           {a.severity}
         </Badge>
+        {test ? (
+          <Badge tone="blue" size="md">
+            Test run
+          </Badge>
+        ) : null}
         <span className="font-mono text-[12.5px] font-semibold">{a.check_id}</span>
-        <h3 className="min-w-0 flex-1 text-[14.5px] font-semibold">{a.title}</h3>
+        <h3 className="min-w-0 flex-1 basis-64 text-[14.5px] font-semibold">{a.title}</h3>
         <span className="text-[12px]">{dateTime(a.created_at)}</span>
       </header>
       <div className="flex flex-col gap-4 p-4">
@@ -156,60 +161,56 @@ function HandoffCard({ a }: { a: GuardAlert }) {
 
 function HaltedView({ b }: { b: RunBundle }) {
   const failed = b.guard.pre.filter((c) => !c.ok);
+  const test = b.scenario !== "normal";
+  const diffs = b.naive ? `${int(b.naive.exceptions)} difference${b.naive.exceptions === 1 ? "" : "s"}` : "";
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid gap-4 md:grid-cols-2">
-        <article className="card flex flex-col gap-3 p-5" aria-label="A job without the guard">
+      <article className="card flex flex-col gap-3 border-red-line p-5 ring-2 ring-red-line" aria-label="What happened">
+        <div className="eyebrow flex items-center gap-1.5">
+          <IconShield size={14} /> What happened: the guard halted the run
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-2 rounded-lg bg-red-fg px-3.5 py-1.5 text-[20px] font-bold tracking-wide text-surface">
+            <IconStop size={20} strokeWidth={2.2} />
+            HALTED
+          </span>
+          <span className="text-[13px] text-muted">before matching</span>
+        </div>
+        <p className="text-[13.5px]">Nothing was booked and no partner balance was changed. The run stopped at the first sign that its inputs could not be trusted.</p>
+        <ul className="flex flex-col gap-2">
+          {failed.map((c) => (
+            <li key={c.id} className="rounded-lg bg-red-bg px-3 py-2.5 ring-1 ring-inset ring-red-line">
+              <div className="flex items-center gap-2 text-[13.5px] font-semibold text-red-fg">
+                <Ok ok={false} size={16} />
+                <span className="font-mono text-[12.5px]">{c.id}</span> {c.label}
+              </div>
+              <div className="mt-1 grid gap-x-3 gap-y-0.5 text-[12.5px] sm:grid-cols-[auto_minmax(0,1fr)]">
+                <span className="text-muted">Expected</span>
+                <span className="text-ink-2">{c.expected}</span>
+                <span className="text-muted">Observed</span>
+                <span className="font-semibold text-red-fg">{c.observed}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      {b.naive ? (
+        <article className="card flex flex-col gap-2.5 bg-surface-2 p-4" aria-label="Without the guard, for comparison">
           <div className="flex items-center justify-between gap-2">
-            <div className="eyebrow">A job without the guard</div>
+            <div className="eyebrow">Without the guard: for comparison, not run</div>
             <InfoButton id="guard.naive" />
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-lg bg-green-bg px-3.5 py-1.5 text-[20px] font-bold tracking-wide text-green-fg ring-1 ring-inset ring-green-line">
-              <IconCheck size={20} strokeWidth={2.6} />
-              {b.naive?.status ?? "SUCCESS"}
-            </span>
-            <span className="text-[13px] text-muted">job status, as it would have been reported</span>
+          <p className="text-[13.5px] text-ink-2">
+            Without these checks, the run would have gone on to the end and reported <strong className="font-semibold text-ink">{b.naive.status}</strong> with {diffs}, so nobody would have seen that an input was broken.
+          </p>
+          <div>
+            <div className="text-[12px] text-muted">What that job would have printed</div>
+            <p className="mt-1 rounded-md bg-surface px-3 py-2 font-mono text-[12.5px] text-ink-2 ring-1 ring-inset ring-line">{b.naive.summary}</p>
           </div>
-          <p className="rounded-lg bg-surface-2 p-3 font-mono text-[13px] leading-relaxed ring-1 ring-inset ring-line">{b.naive?.summary ?? "No comparison recorded."}</p>
-          <div className="rounded-lg border-l-4 border-red-fg bg-red-bg px-3 py-2.5 text-[13px] text-red-fg">
-            <div className="font-semibold">The wrong signal</div>
-            <div className="mt-0.5">
-              A green status with {int(b.naive?.exceptions ?? 0)} difference{b.naive?.exceptions === 1 ? "" : "s"}, because the job only compares what it receives. It never asked whether the input was complete or shaped as before.
-            </div>
-          </div>
+          <p className="text-[12.5px] text-muted">Why that is the wrong signal: the job only compares what it receives. It never asks whether the input is complete or shaped as before.</p>
         </article>
-
-        <article className="card flex flex-col gap-3 border-red-line p-5 ring-2 ring-red-line" aria-label="The guard">
-          <div className="eyebrow flex items-center gap-1.5">
-            <IconShield size={14} /> The guard
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-lg bg-red-fg px-3.5 py-1.5 text-[20px] font-bold tracking-wide text-surface">
-              <IconStop size={20} strokeWidth={2.2} />
-              HALTED
-            </span>
-            <span className="text-[13px] text-muted">before matching</span>
-          </div>
-          <p className="text-[13.5px]">Nothing was booked and no partner balance was changed. The run stopped at the first sign that its inputs could not be trusted.</p>
-          <ul className="flex flex-col gap-2">
-            {failed.map((c) => (
-              <li key={c.id} className="rounded-lg bg-red-bg px-3 py-2.5 ring-1 ring-inset ring-red-line">
-                <div className="flex items-center gap-2 text-[13.5px] font-semibold text-red-fg">
-                  <Ok ok={false} size={16} />
-                  <span className="font-mono text-[12.5px]">{c.id}</span> {c.label}
-                </div>
-                <div className="mt-1 grid gap-x-3 gap-y-0.5 text-[12.5px] sm:grid-cols-[auto_minmax(0,1fr)]">
-                  <span className="text-muted">Expected</span>
-                  <span className="text-ink-2">{c.expected}</span>
-                  <span className="text-muted">Observed</span>
-                  <span className="font-semibold text-red-fg">{c.observed}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </article>
-      </div>
+      ) : null}
 
       {b.guard.alerts.length ? (
         <div className="flex flex-col gap-3">
@@ -220,7 +221,7 @@ function HaltedView({ b }: { b: RunBundle }) {
             <InfoButton id="guard.alerts" />
           </div>
           {b.guard.alerts.map((a) => (
-            <HandoffCard key={a.id} a={a} />
+            <HandoffCard key={a.id} a={a} test={test} />
           ))}
         </div>
       ) : null}
@@ -277,15 +278,22 @@ function CompletedView({ b }: { b: RunBundle }) {
   );
 }
 
+// What each test run breaks on purpose. The real close is the "run" scenario.
+const TEST_NOTE: Record<Exclude<Scenario, "run">, string> = {
+  halted: "The processor report was emptied on purpose, as if its API had answered with no rows.",
+  drift: "A column in the ledger export was renamed on purpose, as if an upstream release had changed it.",
+};
+
 export function GuardPage({ scenario, onScenario }: { scenario: Scenario; onScenario: (s: Scenario) => void }) {
   const { run, halted, drift } = useStore();
   const bundle = scenario === "run" ? run : scenario === "halted" ? halted : drift;
+  const realOk = run.status !== "halted" && [...run.guard.pre, ...run.guard.post].every((c) => c.ok);
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3">
         <div>
           <PageTitle info="guard.page">Guard</PageTitle>
-          <p className="mt-1 max-w-3xl text-[13.5px] text-ink-2">The guard checks every source before matching and halts when something is wrong, so a broken input never turns into a green status. Two incidents from this month's test runs show what it stops.</p>
+          <p className="mt-1 max-w-3xl text-[13.5px] text-ink-2">The guard checks every source before matching and halts when something is wrong, so a broken input never turns into a green status. Next to this month's run, two test runs each break one input on purpose to show what the guard stops.</p>
         </div>
         <Segmented<Scenario>
           className="self-start"
@@ -294,8 +302,8 @@ export function GuardPage({ scenario, onScenario }: { scenario: Scenario; onScen
           onChange={onScenario}
           options={[
             { value: "run", label: "This month's run" },
-            { value: "halted", label: "Incident: empty processor report", disabled: !halted },
-            { value: "drift", label: "Incident: renamed column", disabled: !drift },
+            { value: "halted", label: "Test: empty processor report", disabled: !halted },
+            { value: "drift", label: "Test: renamed column", disabled: !drift },
           ]}
         />
       </div>
@@ -305,6 +313,11 @@ export function GuardPage({ scenario, onScenario }: { scenario: Scenario; onScen
         </Notice>
       ) : (
         <>
+          {scenario !== "run" ? (
+            <Notice tone="blue" icon={<IconInfo size={16} />} title="Test run, not the real close">
+              {TEST_NOTE[scenario]} The guard has to halt a run like this, and it did. {realOk ? "The real close, on This month's run, passed every check." : "The real close is on This month's run."}
+            </Notice>
+          ) : null}
           <p className="font-mono text-[12px] text-muted">
             {bundle.run_id} · scenario {bundle.scenario} · {bundle.status}
           </p>
