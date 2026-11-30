@@ -1,6 +1,7 @@
 // The decision side of a case: propose, approve or reject under the selected
 // reviewer, correct the AI, and the case history. Every action goes through
-// checkEvent() from src/shared/events.ts; a blocked action shows its rule.
+// checkEvent() from src/shared/events.ts. An action the selected reviewer may not
+// take is shown disabled, with the rule and the people who can take it.
 
 import { useEffect, useId, useState } from "react";
 import { previewOf, suggestRule } from "../lib/corrections";
@@ -69,7 +70,7 @@ function ApprovalSlots({ e }: { e: ExceptionRecord }) {
 }
 
 export function DecisionPanel({ e }: { e: ExceptionRecord }) {
-  const { review, actor, submit, source } = useStore();
+  const { run, review, actor, submit, source } = useStore();
   const it = review.items[e.id] ?? emptyItem();
   const locked = isLocked(e, review);
   const actions = actionsForKind(e.kind);
@@ -107,6 +108,11 @@ export function DecisionPanel({ e }: { e: ExceptionRecord }) {
 
   const proposer = it.proposal ? actorById(it.proposal.by) : undefined;
   const canPropose = it.status === "open" || it.status === "rejected";
+  // Ask the review rules before showing the buttons, so a reviewer who may not decide sees why instead of a refusal.
+  const approveBlock = it.status === "proposed" ? checkEvent(run, review, { actor: actor.id, type: "approved", exception_id: e.id, payload: { action: it.proposal?.action ?? "" } }) : null;
+  const rejectBlock = it.status === "proposed" ? checkEvent(run, review, { actor: actor.id, type: "rejected", exception_id: e.id, payload: { note: "" } }) : null;
+  const deciders = ACTORS.filter((a) => e.approver_roles.includes(a.role) && a.id !== it.proposal?.by && !it.approvals.some((x) => x.by === a.id));
+  const switchTo = deciders.length ? ` Switch to ${deciders.map((a) => a.name).join(" or ")} to decide.` : " Nobody else in this demo can decide it.";
 
   return (
     <Section title="Decision" info="case.decision" subtitle={`Acting as ${actor.name}, ${actor.title}. Switch reviewers here or at the top.`} right={<TierBadge tier={e.tier} done={it.status === "approved"} />}>
@@ -181,18 +187,29 @@ export function DecisionPanel({ e }: { e: ExceptionRecord }) {
 
         {it.status === "proposed" ? (
           <div className="flex flex-col gap-2 border-t border-line pt-3">
-            <label htmlFor={noteId} className="text-[12.5px] font-medium text-ink-2">
-              Note <span className="font-normal text-muted">(kept with a rejection)</span>
-            </label>
-            <textarea id={noteId} rows={2} className="field resize-y text-[13px]" value={note} onChange={(ev) => setNote(ev.target.value)} placeholder="Why, if you reject" />
+            {approveBlock && rejectBlock && !locked ? (
+              <Notice tone="grey" icon={<IconLock size={15} />} title={`${actor.name} cannot decide on this proposal`}>
+                {approveBlock}
+                {switchTo}
+              </Notice>
+            ) : null}
+            {rejectBlock ? null : (
+              <>
+                <label htmlFor={noteId} className="text-[12.5px] font-medium text-ink-2">
+                  Note <span className="font-normal text-muted">(kept with a rejection)</span>
+                </label>
+                <textarea id={noteId} rows={2} className="field resize-y text-[13px]" value={note} onChange={(ev) => setNote(ev.target.value)} placeholder="Why, if you reject" />
+              </>
+            )}
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={btn.approve} disabled={busy} onClick={() => send("approved")}>
+              <button type="button" className={btn.approve} disabled={busy || Boolean(approveBlock)} title={approveBlock ?? undefined} onClick={() => send("approved")}>
                 <IconCheck size={14} strokeWidth={2.2} /> Approve
               </button>
-              <button type="button" className={btn.danger} disabled={busy} onClick={() => send("rejected")}>
+              <button type="button" className={btn.danger} disabled={busy || Boolean(rejectBlock)} title={rejectBlock ?? undefined} onClick={() => send("rejected")}>
                 Reject
               </button>
             </div>
+            {approveBlock && !rejectBlock ? <p className="text-[12px] text-muted">{approveBlock}</p> : null}
           </div>
         ) : null}
 

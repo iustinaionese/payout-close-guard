@@ -181,7 +181,7 @@ export const DEFINITIONS = {
   "case.decision": {
     title: "Decision",
     what: "Where a reviewer proposes an action and the approvers accept or reject it.",
-    how: `Anyone may propose. Tier B needs a Finance lead, tier C the controller, and above ${TWO_APPROVALS} both. The proposer can never approve. The same rules run in the browser and again on the server before an event is stored.`,
+    how: `Anyone may propose. Tier B needs a Finance lead, tier C the controller, and above ${TWO_APPROVALS} both. The proposer can never approve. A reviewer who may not decide sees Approve and Reject disabled, with the rule and the people who can decide. The same rules run in the browser and again on the server before an event is stored.`,
     why: "Maker-checker: no single person moves money alone.",
     source: ["src/shared/events.ts", "web/src/components/Decision.tsx"],
   },
