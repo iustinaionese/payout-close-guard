@@ -477,7 +477,7 @@ export function eventSummary(ev: ReviewEvent): string {
     case "corrected":
       return `${String(p.category ?? "")} / ${String(p.action ?? "")}. Rule: ${String(p.rule ?? "")}`;
     case "line_signed_off":
-      return `${ev.line === "rides" ? "Rides" : "Delivery"}, ${String(p.open_items ?? 0)} items open`;
+      return `${ev.line === "rides" ? "Rides" : "Delivery"}, ${String(p.open_items ?? 0)} items open${p.reason ? `. Reason: ${String(p.reason)}` : ""}`;
     default:
       return "";
   }

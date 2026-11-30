@@ -4,6 +4,7 @@
 // from the code, and tests/definitions.test.ts checks every entry and every button.
 
 import { MODELS, POLICY } from "../config.js";
+import { SIGN_OFF_REASON_MIN } from "./events.js";
 
 export interface Definition {
   title: string;
@@ -79,7 +80,7 @@ export const DEFINITIONS = {
   "overview.lines": {
     title: "Business lines",
     what: "The review of each business line: its exceptions, how many were judged by AI, and how many are approved, proposed or still to propose.",
-    how: "Exceptions are grouped by the partner's business line. A Finance lead or the controller signs off Rides, which records how many items were still open; only then does Delivery open. Ledger and bank items with no line stay open in both phases.",
+    how: `Exceptions are grouped by the partner's business line. A Finance lead or the controller signs off Rides; only then does Delivery open. Signing off while exceptions are still open shows a warning and needs a written reason of at least ${SIGN_OFF_REASON_MIN} characters; the count and the reason stay with the sign-off, on the line and in the audit trail. Ledger and bank items with no line stay open in both phases.`,
     why: "Closing one business line at a time keeps the scope of each sign-off clear, the way Finance teams close in phases.",
     source: ["src/shared/events.ts", "web/src/pages/Overview.tsx"],
   },

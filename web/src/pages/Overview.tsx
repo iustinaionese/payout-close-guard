@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
+import { Dialog } from "../components/Dialog";
 import { IconAlert, IconCheck, IconLock, IconShield, IconStop } from "../components/icons";
 import { Badge, Disclosure, Notice, Ok, PageTitle, Section, Stat, btn, MARK_BG } from "../components/ui";
 import { closeLabel } from "../components/Header";
-import { actorById, isLocked, type CheckResult, type Line } from "../lib/domain";
+import { actorById, isLocked, openOnLine, SIGN_OFF_REASON_MIN, type CheckResult, type Line } from "../lib/domain";
 import { dateTime, eventTime, int, lineName, money, MARKET_NAME, modelName, percent, usd } from "../lib/format";
 import { drafterLabel, drafterOf, ROLE_LABEL, type Drafter } from "../lib/labels";
 import { useStore } from "../lib/store";
@@ -86,25 +87,82 @@ function Kpis() {
   );
 }
 
+/** Asks before a line is signed off with exceptions still open, and keeps the reason with the sign-off. */
+function SignOffDialog({ line, open, openItems, openEur, busy, error, onCancel, onConfirm }: { line: Line; open: boolean; openItems: number; openEur: number; busy: boolean; error: string | null; onCancel: () => void; onConfirm: (reason: string) => void }) {
+  const [reason, setReason] = useState("");
+  const reasonId = useId();
+  const ok = reason.trim().length >= SIGN_OFF_REASON_MIN;
+  const name = lineName(line);
+  const close = () => {
+    setReason("");
+    onCancel();
+  };
+  return (
+    <Dialog
+      open={open}
+      title={`Sign off ${name} with open items?`}
+      onClose={close}
+      footer={
+        <>
+          <button type="button" className={btn.secondary} onClick={close} disabled={busy}>
+            Cancel
+          </button>
+          <button type="button" className={btn.danger} onClick={() => onConfirm(reason.trim())} disabled={busy || !ok}>
+            Sign off anyway
+          </button>
+        </>
+      }
+    >
+      <Notice tone="amber" icon={<IconAlert size={15} />} title={`${openItems} ${name} exception${openItems === 1 ? " is" : "s are"} not approved yet`}>
+        Together they amount to {money(openEur, "EUR")} at the reference rate. Normally they are resolved before the line is signed off.
+      </Notice>
+      <p className="text-[13px] text-ink-2">
+        If you sign off now, {line === "rides" ? "Delivery opens for review and " : ""}the open items stay in the record. The sign-off is marked as made with open items, and your reason is kept in the audit trail.
+      </p>
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor={reasonId} className="text-[12.5px] font-medium text-ink-2">
+          Why sign off now?
+        </label>
+        <textarea id={reasonId} rows={3} className="field resize-y text-[13px]" value={reason} onChange={(ev) => setReason(ev.target.value)} placeholder="For example: timing differences, carried to next month's close with an owner for each" />
+        <span className="text-[12px] text-muted">At least {SIGN_OFF_REASON_MIN} characters. Required, because the line closes with open items.</span>
+      </div>
+      {error ? (
+        <Notice tone="red" icon={<IconStop size={15} />} title="Blocked">
+          {error}
+        </Notice>
+      ) : null}
+    </Dialog>
+  );
+}
+
 function LineCard({ line }: { line: Line }) {
   const { run, review, actor, submit } = useStore();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [asking, setAsking] = useState(false);
   const items = run.exceptions.filter((e) => e.line === line);
   const approved = items.filter((e) => review.items[e.id]?.status === "approved").length;
   const proposed = items.filter((e) => review.items[e.id]?.status === "proposed").length;
   const open = items.length - approved;
+  const openEur = openOnLine(run, review, line).reduce((s, e) => s + e.amount_eur, 0);
   const ls = review.lines[line];
   const info = run.lines.find((l) => l.line === line);
   const locked = line === "delivery" && !review.lines.rides.signed_off;
   const canSign = actor.role !== "analyst";
   const signer = ls.by ? actorById(ls.by) : undefined;
 
-  const signOff = async () => {
+  // With every item approved the sign-off goes straight through; with open items it asks first.
+  const signOff = async (reason?: string) => {
     setBusy(true);
-    const err = await submit({ actor: actor.id, type: "line_signed_off", line, payload: { open_items: open } });
+    const err = await submit({ actor: actor.id, type: "line_signed_off", line, payload: reason ? { open_items: open, reason } : { open_items: open } });
     setBusy(false);
     setError(err);
+    if (!err) setAsking(false);
+  };
+  const start = () => {
+    setError(null);
+    if (open > 0) setAsking(true);
+    else void signOff();
   };
 
   const pct = (n: number) => `${items.length ? (n / items.length) * 100 : 0}%`;
@@ -121,9 +179,15 @@ function LineCard({ line }: { line: Line }) {
           </p>
         </div>
         {ls.signed_off ? (
-          <Badge tone="green" size="md">
-            <IconCheck size={13} /> Signed off
-          </Badge>
+          ls.open_items > 0 ? (
+            <Badge tone="amber" size="md">
+              <IconAlert size={13} /> Signed off, {ls.open_items} open
+            </Badge>
+          ) : (
+            <Badge tone="green" size="md">
+              <IconCheck size={13} /> Signed off
+            </Badge>
+          )
         ) : locked ? (
           <Badge tone="grey" size="md">
             <IconLock size={13} /> Locked
@@ -155,25 +219,33 @@ function LineCard({ line }: { line: Line }) {
 
       <div className="mt-4 border-t border-line pt-3 text-[13px]">
         {ls.signed_off ? (
-          <p className="text-ink-2">
-            Signed off by <strong className="font-semibold text-ink">{signer?.name ?? ls.by}</strong>
-            {signer ? ` (${ROLE_LABEL[signer.role]})` : ""}, {ls.ts ? eventTime(ls.ts) : ""}. {ls.open_items} item{ls.open_items === 1 ? " was" : "s were"} still open.
-          </p>
+          <div className="flex flex-col gap-2">
+            <p className="text-ink-2">
+              Signed off by <strong className="font-semibold text-ink">{signer?.name ?? ls.by}</strong>
+              {signer ? ` (${ROLE_LABEL[signer.role]})` : ""}, {ls.ts ? eventTime(ls.ts) : ""}. {ls.open_items ? `${ls.open_items} item${ls.open_items === 1 ? " was" : "s were"} still open.` : "Every item was approved."}
+            </p>
+            {ls.reason ? (
+              <Notice tone="amber" icon={<IconAlert size={15} />} title="Signed off with open items">
+                Reason given: “{ls.reason}”
+              </Notice>
+            ) : null}
+          </div>
         ) : locked ? (
           <p className="flex items-center gap-1.5 text-muted">
             <IconLock size={14} /> Opens after Rides is signed off.
           </p>
         ) : canSign ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <button type="button" className={btn.primary} onClick={signOff} disabled={busy}>
+            <button type="button" className={btn.primary} onClick={start} disabled={busy}>
               Sign off {lineName(line)}
             </button>
-            <span className="text-[12.5px] text-muted">{open ? `${open} item${open === 1 ? "" : "s"} not yet approved stay open in the record.` : "Every item is approved."}</span>
+            <span className="text-[12.5px] text-muted">{open ? `${open} item${open === 1 ? " is" : "s are"} not approved yet; signing off now asks for a reason.` : "Every item is approved."}</span>
           </div>
         ) : (
           <p className="text-muted">A Finance lead or the controller signs off {lineName(line)}. Switch the reviewer at the top.</p>
         )}
-        {error ? (
+        <SignOffDialog line={line} open={asking} openItems={open} openEur={openEur} busy={busy} error={asking ? error : null} onCancel={() => setAsking(false)} onConfirm={(reason) => void signOff(reason)} />
+        {error && !asking ? (
           <div className="mt-2">
             <Notice tone="red" icon={<IconStop size={15} />} title="Blocked">
               {error}

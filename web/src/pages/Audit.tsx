@@ -178,7 +178,9 @@ export function AuditPage() {
                         <div className="text-[11.5px] text-muted">{who ? ROLE_LABEL[who.role] : ""}</div>
                       </td>
                       <td>
-                        <Badge tone={ev.type === "approved" || ev.type === "line_signed_off" ? "green" : ev.type === "rejected" ? "red" : ev.type === "corrected" ? "violet" : "blue"}>{eventTypeLabel(ev.type)}</Badge>
+                        <Badge tone={ev.type === "line_signed_off" && Number(ev.payload.open_items ?? 0) > 0 ? "amber" : ev.type === "approved" || ev.type === "line_signed_off" ? "green" : ev.type === "rejected" ? "red" : ev.type === "corrected" ? "violet" : "blue"}>
+                          {eventTypeLabel(ev.type)}
+                        </Badge>
                       </td>
                       <td className="whitespace-nowrap">
                         {ev.exception_id ? (

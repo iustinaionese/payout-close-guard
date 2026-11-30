@@ -45,8 +45,12 @@ export interface ItemState {
 
 export interface ReviewState {
   items: Record<string, ItemState>;
-  lines: Record<Line, { signed_off: boolean; by: string | null; ts: string | null; open_items: number }>;
+  /** open_items is counted from the review state at the moment of the sign-off; reason is set when items were still open. */
+  lines: Record<Line, { signed_off: boolean; by: string | null; ts: string | null; open_items: number; reason: string | null }>;
 }
+
+/** Signing off a line with exceptions still open needs a written reason at least this long. */
+export const SIGN_OFF_REASON_MIN = 10;
 
 export const actorById = (id: string) => ACTORS.find((a) => a.id === id);
 
@@ -81,12 +85,17 @@ export function emptyItem(): ItemState {
   return { status: "open", proposal: null, approvals: [], rejection: null, correction: null };
 }
 
+/** The exceptions of a business line that are not approved yet. */
+export function openOnLine(bundle: RunBundle, state: Pick<ReviewState, "items">, line: Line): ExceptionRecord[] {
+  return bundle.exceptions.filter((e) => lineOf(e) === line && (state.items[e.id]?.status ?? "open") !== "approved");
+}
+
 export function reduce(bundle: RunBundle, events: ReviewEvent[]): ReviewState {
   const items: Record<string, ItemState> = {};
   for (const e of bundle.exceptions) items[e.id] = emptyItem();
   const lines: ReviewState["lines"] = {
-    rides: { signed_off: false, by: null, ts: null, open_items: 0 },
-    delivery: { signed_off: false, by: null, ts: null, open_items: 0 },
+    rides: { signed_off: false, by: null, ts: null, open_items: 0, reason: null },
+    delivery: { signed_off: false, by: null, ts: null, open_items: 0, reason: null },
   };
   for (const ev of events) {
     const it = ev.exception_id ? items[ev.exception_id] : undefined;
@@ -110,7 +119,8 @@ export function reduce(bundle: RunBundle, events: ReviewEvent[]): ReviewState {
       it.proposal = null;
       it.approvals = [];
     } else if (ev.type === "line_signed_off" && ev.line) {
-      lines[ev.line] = { signed_off: true, by: ev.actor, ts: ev.ts, open_items: Number(ev.payload.open_items ?? 0) };
+      const reason = String(ev.payload.reason ?? "").trim();
+      lines[ev.line] = { signed_off: true, by: ev.actor, ts: ev.ts, open_items: openOnLine(bundle, { items }, ev.line).length, reason: reason || null };
     }
   }
   return { items, lines };
@@ -129,6 +139,11 @@ export function checkEvent(bundle: RunBundle, state: ReviewState, d: ReviewEvent
     if (actor.role === "analyst") return "Only a Finance lead or the controller signs off a business line.";
     if (state.lines[d.line].signed_off) return "This business line is already signed off.";
     if (d.line === "delivery" && !state.lines.rides.signed_off) return "Rides is reviewed and signed off first; Delivery opens after that.";
+    // Open items are allowed, as in a real close, but never silently: the count must be current and a reason written.
+    const open = openOnLine(bundle, state, d.line).length;
+    const name = d.line === "rides" ? "Rides" : "Delivery";
+    if (d.payload.open_items !== undefined && Number(d.payload.open_items) !== open) return `The count of open items is out of date: ${open} ${name} exception${open === 1 ? " is" : "s are"} open now.`;
+    if (open > 0 && String(d.payload.reason ?? "").trim().length < SIGN_OFF_REASON_MIN) return `${open} ${name} exception${open === 1 ? " is" : "s are"} not approved yet. Signing off with open items needs a written reason of at least ${SIGN_OFF_REASON_MIN} characters.`;
     return null;
   }
   const ex = bundle.exceptions.find((x) => x.id === d.exception_id);
