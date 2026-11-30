@@ -102,7 +102,7 @@ export const DEFINITIONS = {
   "queue.page": {
     title: "Review queue",
     what: "Every exception, waiting for a person, grouped by who decides it.",
-    how: "The tier is set by code from the outcome, the flags and the amount. The tabs split tier B, tier C and what is done; the filters narrow by market, business line and kind.",
+    how: "The tier is set by code from the outcome, the flags and the amount. The tabs split tier B, tier C and what is done, and count every item, the locked Delivery ones included; the filters narrow by market, business line and kind. The number next to Queue at the top counts only what can be worked on now: items not yet approved, without the Delivery items locked until Rides is signed off.",
     why: "Nothing in this close moves money or changes a balance without a person. The queue is where that happens.",
     source: ["src/classify/policy.ts", "web/src/pages/Queue.tsx"],
   },

@@ -76,6 +76,9 @@ export function QueuePage({ view, onView }: { view: QueueView; onView: (v: Queue
   const counts = Object.fromEntries(TABS.map((t) => [t.id, filtered.filter((e) => inTab(e, t.id, review)).length])) as Record<QueueTab, number>;
   const filtering = view.market !== "all" || view.line !== "all" || view.kind !== "all";
   const markets = [...new Set(run.exceptions.map((e) => e.market))];
+  // The same count as the number next to Queue in the header: not approved and not locked.
+  const openNow = run.exceptions.filter((e) => review.items[e.id]?.status !== "approved" && !isLocked(e, review)).length;
+  const lockedNow = run.exceptions.filter((e) => isLocked(e, review)).length;
 
   return (
     <div className="flex flex-col gap-4">
@@ -83,6 +86,10 @@ export function QueuePage({ view, onView }: { view: QueueView; onView: (v: Queue
         <div>
           <PageTitle info="queue.page">Review queue</PageTitle>
           <p className="mt-1 text-[13.5px] text-ink-2">Every exception waits for a person. Tier B: a Finance lead approves. Tier C: the controller decides. The proposer never approves.</p>
+          <p className="num mt-1 text-[12.5px] text-muted">
+            {openNow} of the {run.exceptions.length} exceptions can be worked on now, the number next to Queue at the top.
+            {lockedNow ? ` The tabs below also count the ${lockedNow} Delivery items that open after Rides is signed off.` : " Every business line is open."}
+          </p>
         </div>
       </div>
 

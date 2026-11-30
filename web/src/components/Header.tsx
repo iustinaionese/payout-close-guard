@@ -138,7 +138,11 @@ export function Header({ route }: { route: Route }) {
                     className={`inline-flex items-center gap-1.5 border-b-2 px-2.5 pt-1.5 pb-2 text-[13.5px] font-medium ${on ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}
                   >
                     {n.label}
-                    {n.page === "queue" && open > 0 ? <span className="num rounded-full bg-surface-3 px-1.5 text-[11px] font-semibold text-ink-2">{open}</span> : null}
+                    {n.page === "queue" && open > 0 ? (
+                      <span className="num rounded-full bg-surface-3 px-1.5 text-[11px] font-semibold text-ink-2" title={`${open} can be worked on now: open items, without the Delivery items locked until Rides is signed off`}>
+                        {open}
+                      </span>
+                    ) : null}
                   </a>
                 </li>
               );
