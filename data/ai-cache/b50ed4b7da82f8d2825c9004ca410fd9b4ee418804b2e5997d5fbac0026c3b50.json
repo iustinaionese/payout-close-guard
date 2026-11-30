@@ -1,0 +1,34 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "564d08ebcfcd8416",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Batch amount 22,506.31 PLN, executed amount 22,489.25 PLN and difference 17.06 PLN do not appear in the case; the facts give 13,339.34, 13,338.14 and 1.20 PLN.\",\"The bank status detail says 'Payout amount net of processing fee', not an intermediary bank fee.\",\"It claims the difference does not match the 1.20 PLN contract fee, but F6 says the difference equals the contract fee.\",\"The conclusion (intermediary_bank_fee, pay the difference) contradicts the evidence, which supports psp_fee_deducted with pay_difference_and_raise_with_psp.\"],\"confidence\":0.99}",
+ "usage": {
+  "input_tokens": 807,
+  "output_tokens": 242,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0043015,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984924-yukPwkxHimFexhlOCrd9",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Batch amount 22,506.31 PLN, executed amount 22,489.25 PLN and difference 17.06 PLN do not appear in the case; the facts give 13,339.34, 13,338.14 and 1.20 PLN.",
+   "The bank status detail says 'Payout amount net of processing fee', not an intermediary bank fee.",
+   "It claims the difference does not match the 1.20 PLN contract fee, but F6 says the difference equals the contract fee.",
+   "The conclusion (intermediary_bank_fee, pay the difference) contradicts the evidence, which supports psp_fee_deducted with pay_difference_and_raise_with_psp."
+  ],
+  "confidence": 0.99
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2874
+}

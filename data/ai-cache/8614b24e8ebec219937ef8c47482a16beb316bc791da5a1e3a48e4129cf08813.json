@@ -1,0 +1,34 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "902b82af38cb38bb",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Amounts 13338.14 PLN and 13339.34 PLN do not appear in the case; the case shows a batch of 200.10 PLN and an executed amount of 194.57 PLN.\",\"The stated difference of 1.20 PLN is wrong; F3 gives 5.53 PLN. 1.20 PLN is only the contract fee (F5), and F6 says the difference does not equal the contract fee.\",\"The bank note is misdescribed: U1 says 'Intermediary bank charges deducted (5.53)', not a processing fee. It points to an intermediary charge, the opposite of the claimed processor-side deduction.\",\"The conclusion (psp_fee_deducted, pay 1.20 PLN and raise with the processor) is unsupported by the case data; the evidence points toward intermediary_bank_fee, paying the 5.53 PLN difference.\"],\"confidence\":0.97}",
+ "usage": {
+  "input_tokens": 800,
+  "output_tokens": 311,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0049775,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984916-wUTM0VBK1w50POuhmjvE",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Amounts 13338.14 PLN and 13339.34 PLN do not appear in the case; the case shows a batch of 200.10 PLN and an executed amount of 194.57 PLN.",
+   "The stated difference of 1.20 PLN is wrong; F3 gives 5.53 PLN. 1.20 PLN is only the contract fee (F5), and F6 says the difference does not equal the contract fee.",
+   "The bank note is misdescribed: U1 says 'Intermediary bank charges deducted (5.53)', not a processing fee. It points to an intermediary charge, the opposite of the claimed processor-side deduction.",
+   "The conclusion (psp_fee_deducted, pay 1.20 PLN and raise with the processor) is unsupported by the case data; the evidence points toward intermediary_bank_fee, paying the 5.53 PLN difference."
+  ],
+  "confidence": 0.97
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2618
+}

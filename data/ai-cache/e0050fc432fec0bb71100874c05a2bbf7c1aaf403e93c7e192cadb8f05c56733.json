@@ -1,0 +1,34 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "53f91a7612faf8a8",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Amounts 17.45 EUR and 269.03 EUR do not appear in the case; the case uses PLN with a debt of 1,238.10 PLN and net earnings of 3,320.56 PLN (a conversion the brief forbids).\",\"Claims there is no operations note, but F5 says an operations note exists (U1 quotes it, naming P_bc19a4 and ticket OPS-4564).\",\"Claims no matching transfer was booked, but F7 shows a matching transfer of 1,238.10 PLN booked on P_bc19a4 this week, and F8 says the ticket matches.\",\"The conclusion that the debt was not moved legitimately contradicts F7 and F8, which support a legit_balance_transfer under R-006.\"],\"confidence\":0.97}",
+ "usage": {
+  "input_tokens": 867,
+  "output_tokens": 269,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0046915,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984878-HFeMnksRT4FeceY26h39",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Amounts 17.45 EUR and 269.03 EUR do not appear in the case; the case uses PLN with a debt of 1,238.10 PLN and net earnings of 3,320.56 PLN (a conversion the brief forbids).",
+   "Claims there is no operations note, but F5 says an operations note exists (U1 quotes it, naming P_bc19a4 and ticket OPS-4564).",
+   "Claims no matching transfer was booked, but F7 shows a matching transfer of 1,238.10 PLN booked on P_bc19a4 this week, and F8 says the ticket matches.",
+   "The conclusion that the debt was not moved legitimately contradicts F7 and F8, which support a legit_balance_transfer under R-006."
+  ],
+  "confidence": 0.97
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2707
+}

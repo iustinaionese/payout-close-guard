@@ -1,0 +1,44 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "43291205bcd0fd0c",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"intermediary_bank_fee\",\"action\":\"pay_difference\",\"candidate_id\":null,\"explanation\":\"The batch amount was 307.28 EUR and the processor executed 302.60 EUR, a difference of 4.68 EUR. The beneficiary bank status says an intermediary payment fee of 4,68 EUR was withheld, and the difference does not equal the 0.30 EUR contract processor fee, so the fee was taken by the intermediary bank, not the processor. Under policy the partner should receive the full 4.68 EUR difference.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\",\"F5\",\"F6\"],\"cited_evidence\":[\"E1\",\"E2\",\"U1\"],\"confidence\":0.85,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 653,
+  "output_tokens": 247,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00021602,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984075-sylAFOEMTzBNy7GWUoDM",
+ "parsed": {
+  "category": "intermediary_bank_fee",
+  "action": "pay_difference",
+  "candidate_id": null,
+  "explanation": "The batch amount was 307.28 EUR and the processor executed 302.60 EUR, a difference of 4.68 EUR. The beneficiary bank status says an intermediary payment fee of 4,68 EUR was withheld, and the difference does not equal the 0.30 EUR contract processor fee, so the fee was taken by the intermediary bank, not the processor. Under policy the partner should receive the full 4.68 EUR difference.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3",
+   "F5",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E1",
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2576
+}

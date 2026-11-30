@@ -1,0 +1,42 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "be8beeb9b3425cb3",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"unexplained_amount\",\"action\":\"investigate\",\"candidate_id\":null,\"explanation\":\"The processor executed 436.36 RON against a batch amount of 464.65 RON, a difference of 28.29 RON that is not equal to the 1.50 RON contract fee. The beneficiary bank status detail is only the generic 'Zrealizowano', which gives no cause for the difference, so the cause is not established and the case should be investigated before anything is booked.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\",\"F6\"],\"cited_evidence\":[\"E2\",\"U1\"],\"confidence\":0.8,\"needs_human_reason\":\"No intermediary fee, processor fee or credit limit is evidenced. The bank's status text is generic, so the bank or processor would need to confirm the cause of the 28.29 RON shortfall.\"}",
+ "usage": {
+  "input_tokens": 635,
+  "output_tokens": 480,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00033072,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984110-gnKIAOUCa7uH9lCSouz4",
+ "parsed": {
+  "category": "unexplained_amount",
+  "action": "investigate",
+  "candidate_id": null,
+  "explanation": "The processor executed 436.36 RON against a batch amount of 464.65 RON, a difference of 28.29 RON that is not equal to the 1.50 RON contract fee. The beneficiary bank status detail is only the generic 'Zrealizowano', which gives no cause for the difference, so the cause is not established and the case should be investigated before anything is booked.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": "No intermediary fee, processor fee or credit limit is evidenced. The bank's status text is generic, so the bank or processor would need to confirm the cause of the 28.29 RON shortfall."
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3623
+}

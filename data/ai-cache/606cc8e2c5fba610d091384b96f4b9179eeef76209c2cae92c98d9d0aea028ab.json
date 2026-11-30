@@ -1,0 +1,41 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "62791c3a0357fee9",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_overpaid\",\"action\":\"apply_and_refund_excess\",\"candidate_id\":\"C1\",\"explanation\":\"The sender's IBAN matches partner P_d091ea and the partner name appears in the payment text, so the 539.65 PLN receipt is attributed to C1. The partner's outstanding debt is 488.7 PLN, so the receipt exceeds it by 50.95 PLN, which should be applied to the balance and the excess refunded. C2 and C3 match only on amount, and the amount alone is not enough to attribute the payment.\",\"cited_facts\":[\"F1\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\"],\"confidence\":0.85,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 692,
+  "output_tokens": 473,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00033292,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984142-l05D0jqsx8ARw5xZlCFN",
+ "parsed": {
+  "category": "repayment_overpaid",
+  "action": "apply_and_refund_excess",
+  "candidate_id": "C1",
+  "explanation": "The sender's IBAN matches partner P_d091ea and the partner name appears in the payment text, so the 539.65 PLN receipt is attributed to C1. The partner's outstanding debt is 488.7 PLN, so the receipt exceeds it by 50.95 PLN, which should be applied to the balance and the excess refunded. C2 and C3 match only on amount, and the amount alone is not enough to attribute the payment.",
+  "cited_facts": [
+   "F1",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3368
+}

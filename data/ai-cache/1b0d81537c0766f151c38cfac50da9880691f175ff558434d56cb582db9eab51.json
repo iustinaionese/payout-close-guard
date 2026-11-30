@@ -1,0 +1,44 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "c005c5a38c3c4340",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"intermediary_bank_fee\",\"action\":\"pay_difference\",\"candidate_id\":null,\"explanation\":\"The processor settled 408.68 EUR against a batch amount of 410.83 EUR, a gap of 2.15 EUR (F1, F2, F3). The beneficiary bank's untrusted status note says a 2.15 EUR intermediary bank fee was withheld, which matches the gap, and the gap does not equal the 0.30 EUR processor fee under the contract (F5, F6). Under the policy that partners receive full earnings, the 2.15 EUR should be paid to the partner.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\",\"F5\",\"F6\"],\"cited_evidence\":[\"E1\",\"E2\",\"U1\"],\"confidence\":0.85,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 653,
+  "output_tokens": 631,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00040802,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984088-KoJaHy0GvYhfdYrJ1ZiS",
+ "parsed": {
+  "category": "intermediary_bank_fee",
+  "action": "pay_difference",
+  "candidate_id": null,
+  "explanation": "The processor settled 408.68 EUR against a batch amount of 410.83 EUR, a gap of 2.15 EUR (F1, F2, F3). The beneficiary bank's untrusted status note says a 2.15 EUR intermediary bank fee was withheld, which matches the gap, and the gap does not equal the 0.30 EUR processor fee under the contract (F5, F6). Under the policy that partners receive full earnings, the 2.15 EUR should be paid to the partner.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3",
+   "F5",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E1",
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3838
+}

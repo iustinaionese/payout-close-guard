@@ -1,0 +1,34 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "6b7ead64336aade9",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"The explanation is about a different case: partner P_2561c4, payout PO-RO-D-W46-001482, a 1,101.77 RON debt and account P_a0f8b8. The case is EX-EE-DEBT-002 with partner P_82f77f, payout PO-EE-D-W45-000497 and a 17.45 EUR debt.\",\"It claims a booked transfer under ticket OPS-4970 and an operations note, but F5 says there is no operations note and F6 says no matching transfer was booked on that account this week.\",\"It concludes legit_balance_transfer with confirm_transfer. The case data supports netting_error (recover_via_netting) under R-006.\",\"It cites a carried-forward balance of -1849.32 and a transfer_in of 1101.77. Neither appears in the case data, and E1 shows transfer_in=0.\"],\"confidence\":0.98}",
+ "usage": {
+  "input_tokens": 652,
+  "output_tokens": 303,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0046015,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984857-2KKYl7IsMVqAKrP9VmsM",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "The explanation is about a different case: partner P_2561c4, payout PO-RO-D-W46-001482, a 1,101.77 RON debt and account P_a0f8b8. The case is EX-EE-DEBT-002 with partner P_82f77f, payout PO-EE-D-W45-000497 and a 17.45 EUR debt.",
+   "It claims a booked transfer under ticket OPS-4970 and an operations note, but F5 says there is no operations note and F6 says no matching transfer was booked on that account this week.",
+   "It concludes legit_balance_transfer with confirm_transfer. The case data supports netting_error (recover_via_netting) under R-006.",
+   "It cites a carried-forward balance of -1849.32 and a transfer_in of 1101.77. Neither appears in the case data, and E1 shows transfer_in=0."
+  ],
+  "confidence": 0.98
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2405
+}

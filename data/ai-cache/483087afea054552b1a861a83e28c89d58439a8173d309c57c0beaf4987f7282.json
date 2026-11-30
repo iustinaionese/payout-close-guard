@@ -1,0 +1,35 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "54d9f12035835ea1",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Amounts and currency are wrong: the case has 198.55 EUR in the batch, 161.77 EUR executed and a 36.78 EUR difference, not 22,506.31 PLN, 22,489.25 PLN and 17.06 PLN.\",\"The contract fee is 0.30 EUR, not 1.20 PLN.\",\"The bank's status detail says 'Partial credit: beneficiary account limit reached', not an intermediary bank fee. The explanation misstates the evidence.\",\"The category and action are wrong: the evidence supports partial_credit_limit with reissue_remainder, not intermediary_bank_fee with pay_difference.\",\"The market is EE and the currency is EUR, so the PLN figures have no support in the case.\"],\"confidence\":0.99}",
+ "usage": {
+  "input_tokens": 806,
+  "output_tokens": 271,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0045895,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984934-CCZJjHdRJaXEWfyZy1VS",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Amounts and currency are wrong: the case has 198.55 EUR in the batch, 161.77 EUR executed and a 36.78 EUR difference, not 22,506.31 PLN, 22,489.25 PLN and 17.06 PLN.",
+   "The contract fee is 0.30 EUR, not 1.20 PLN.",
+   "The bank's status detail says 'Partial credit: beneficiary account limit reached', not an intermediary bank fee. The explanation misstates the evidence.",
+   "The category and action are wrong: the evidence supports partial_credit_limit with reissue_remainder, not intermediary_bank_fee with pay_difference.",
+   "The market is EE and the currency is EUR, so the PLN figures have no support in the case."
+  ],
+  "confidence": 0.99
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3437
+}

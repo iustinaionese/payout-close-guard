@@ -1,0 +1,34 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "df440afc13b02c3c",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Amounts 13338.14 PLN, 13339.34 PLN and 1.20 PLN do not appear in the case; the case shows 527.92 RON, 511.86 RON and a 16.06 RON difference, and the currency is RON, not PLN.\",\"The explanation says the difference equals the processor fee, but F6 says it does not (fee is 1.50 RON, difference 16.06 RON).\",\"The bank note (U1) says a 16,06 RON commission was withheld by the intermediary bank, not a processing fee. The explanation misdescribes it and reaches the opposite conclusion.\",\"The proposed action, pay the difference and raise it with the processor (psp_fee_deducted), is unsupported. The evidence points to intermediary_bank_fee with pay_difference (R-004).\"],\"confidence\":0.98}",
+ "usage": {
+  "input_tokens": 797,
+  "output_tokens": 288,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0047415,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984899-xOMV03lfHMxwNom9MiMs",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Amounts 13338.14 PLN, 13339.34 PLN and 1.20 PLN do not appear in the case; the case shows 527.92 RON, 511.86 RON and a 16.06 RON difference, and the currency is RON, not PLN.",
+   "The explanation says the difference equals the processor fee, but F6 says it does not (fee is 1.50 RON, difference 16.06 RON).",
+   "The bank note (U1) says a 16,06 RON commission was withheld by the intermediary bank, not a processing fee. The explanation misdescribes it and reaches the opposite conclusion.",
+   "The proposed action, pay the difference and raise it with the processor (psp_fee_deducted), is unsupported. The evidence points to intermediary_bank_fee with pay_difference (R-004)."
+  ],
+  "confidence": 0.98
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3002
+}

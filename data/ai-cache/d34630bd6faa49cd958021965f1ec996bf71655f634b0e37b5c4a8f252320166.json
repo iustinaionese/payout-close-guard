@@ -1,0 +1,29 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "f43dd26d4f19b791",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"faithful\",\"issues\":[],\"confidence\":0.93}",
+ "usage": {
+  "input_tokens": 835,
+  "output_tokens": 27,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0022075,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984894-YjedmPeecdXYWTiUu1j2",
+ "parsed": {
+  "verdict": "faithful",
+  "issues": [],
+  "confidence": 0.93
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 896
+}

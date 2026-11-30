@@ -1,0 +1,44 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "421d0b488f3ba554",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"intermediary_bank_fee\",\"action\":\"pay_difference\",\"candidate_id\":null,\"explanation\":\"The batch amount was 5,282.62 EUR and the processor executed 5,276.95 EUR, a difference of 5.67 EUR. The difference does not equal the processor contract fee of 0.30 EUR, and the beneficiary bank status detail attributes it to intermediary bank charges, which under policy is paid back to the partner. Finance should confirm the bank charge before paying the 5.67 EUR difference.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\",\"F5\",\"F6\"],\"cited_evidence\":[\"E1\",\"E2\",\"U1\"],\"confidence\":0.8,\"needs_human_reason\":\"The bank status detail is untrusted text from outside Finance and no independent bank statement confirms the 5.67 EUR charge, so an analyst should verify it before approval.\"}",
+ "usage": {
+  "input_tokens": 651,
+  "output_tokens": 294,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00023932,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984073-HDiMZvySEez2vZQRXpgD",
+ "parsed": {
+  "category": "intermediary_bank_fee",
+  "action": "pay_difference",
+  "candidate_id": null,
+  "explanation": "The batch amount was 5,282.62 EUR and the processor executed 5,276.95 EUR, a difference of 5.67 EUR. The difference does not equal the processor contract fee of 0.30 EUR, and the beneficiary bank status detail attributes it to intermediary bank charges, which under policy is paid back to the partner. Finance should confirm the bank charge before paying the 5.67 EUR difference.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3",
+   "F5",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E1",
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": "The bank status detail is untrusted text from outside Finance and no independent bank statement confirms the 5.67 EUR charge, so an analyst should verify it before approval."
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2036
+}

@@ -1,0 +1,44 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "d30bdc0f995f9035",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"unidentified_receipt\",\"action\":\"investigate\",\"candidate_id\":null,\"explanation\":\"The receipt of 329.36 RON has no sender IBAN match and no partner name in the payment text for any candidate, and the remittance text is only the generic word plata. The amount is close to several candidates' debts (C1 at 327.38, C2 at 333.36, C3 at 334.33), but amount alone is one signal, which is not enough under the matching rule to assign it to a partner.\",\"cited_facts\":[\"F1\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\",\"C1\",\"C2\",\"C3\"],\"confidence\":0.8,\"needs_human_reason\":\"No sender account or name links the payment to any candidate; the amount is close to three partners' debts, so the owner of the payment needs to be identified by the Finance team before booking.\"}",
+ "usage": {
+  "input_tokens": 677,
+  "output_tokens": 276,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00023292,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984249-4BOJp2dgek76jVjWElFh",
+ "parsed": {
+  "category": "unidentified_receipt",
+  "action": "investigate",
+  "candidate_id": null,
+  "explanation": "The receipt of 329.36 RON has no sender IBAN match and no partner name in the payment text for any candidate, and the remittance text is only the generic word plata. The amount is close to several candidates' debts (C1 at 327.38, C2 at 333.36, C3 at 334.33), but amount alone is one signal, which is not enough under the matching rule to assign it to a partner.",
+  "cited_facts": [
+   "F1",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2",
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": "No sender account or name links the payment to any candidate; the amount is close to three partners' debts, so the owner of the payment needs to be identified by the Finance team before booking."
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2282
+}

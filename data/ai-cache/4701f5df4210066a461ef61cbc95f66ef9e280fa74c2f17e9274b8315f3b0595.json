@@ -1,0 +1,41 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "2f81fa4905498194",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"netting_error\",\"action\":\"recover_via_netting\",\"candidate_id\":null,\"explanation\":\"The partner carried a negative balance of 7,069.09 RON into week W47 but was paid 1,115.11 RON with the balance carried forward set to 0, so the debt was not netted. There is no operations note and no matching transfer booked on that account this week, so no legitimate balance transfer is supported.\",\"cited_facts\":[\"F1\",\"F2\",\"F5\",\"F6\"],\"cited_evidence\":[\"E1\"],\"confidence\":0.9,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 426,
+  "output_tokens": 187,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00016332,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984133-KbFJTENB2nuJ2NJszf9f",
+ "parsed": {
+  "category": "netting_error",
+  "action": "recover_via_netting",
+  "candidate_id": null,
+  "explanation": "The partner carried a negative balance of 7,069.09 RON into week W47 but was paid 1,115.11 RON with the balance carried forward set to 0, so the debt was not netted. There is no operations note and no matching transfer booked on that account this week, so no legitimate balance transfer is supported.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F5",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E1"
+  ],
+  "confidence": 0.9,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2040
+}

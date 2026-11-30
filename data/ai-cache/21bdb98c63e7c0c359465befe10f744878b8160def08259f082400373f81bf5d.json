@@ -1,0 +1,43 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "7df1e1237327b5af",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"intermediary_bank_fee\",\"action\":\"pay_difference\",\"candidate_id\":null,\"explanation\":\"The batch amount was 22,506.31 PLN and the processor executed 22,489.25 PLN, a difference of 17.06 PLN. The beneficiary bank's status detail says the amount was reduced by an intermediary bank fee, and the difference does not match the 1.20 PLN contract fee, so the processor did not take its own fee. Pay the partner the 17.06 PLN difference under the intermediary bank fee rule.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\",\"F6\"],\"cited_evidence\":[\"E1\",\"E2\",\"U1\"],\"confidence\":0.8,\"needs_human_reason\":\"The status detail is from the beneficiary bank and is only a claim; the bank's deduction is not confirmed by any bank record in the case, so a reviewer should confirm before paying.\"}",
+ "usage": {
+  "input_tokens": 662,
+  "output_tokens": 298,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00024242,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984102-sHGzjpx3aBYBeP9dE0dD",
+ "parsed": {
+  "category": "intermediary_bank_fee",
+  "action": "pay_difference",
+  "candidate_id": null,
+  "explanation": "The batch amount was 22,506.31 PLN and the processor executed 22,489.25 PLN, a difference of 17.06 PLN. The beneficiary bank's status detail says the amount was reduced by an intermediary bank fee, and the difference does not match the 1.20 PLN contract fee, so the processor did not take its own fee. Pay the partner the 17.06 PLN difference under the intermediary bank fee rule.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E1",
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": "The status detail is from the beneficiary bank and is only a claim; the bank's deduction is not confirmed by any bank record in the case, so a reviewer should confirm before paying."
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2302
+}

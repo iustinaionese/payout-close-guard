@@ -1,0 +1,45 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "4b1090bf59b3ed8d",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_full\",\"action\":\"apply_to_balance\",\"candidate_id\":\"C1\",\"explanation\":\"The received amount of 89.57 PLN equals partner P_84f044's outstanding debt of 89.57, with a difference of 0. The partner name P_84f044 appears in the payment text, which together with the exact amount meets the two-signal rule, although the sender IBAN does not match the partner. The other candidates differ from the amount by -0.08 and -0.68 and have no name match, so C1 is the best fit.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\",\"C1\",\"C2\",\"C3\"],\"confidence\":0.8,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 692,
+  "output_tokens": 811,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00050192,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984175-z4LM9PhqLnGBVvNd42tP",
+ "parsed": {
+  "category": "repayment_full",
+  "action": "apply_to_balance",
+  "candidate_id": "C1",
+  "explanation": "The received amount of 89.57 PLN equals partner P_84f044's outstanding debt of 89.57, with a difference of 0. The partner name P_84f044 appears in the payment text, which together with the exact amount meets the two-signal rule, although the sender IBAN does not match the partner. The other candidates differ from the amount by -0.08 and -0.68 and have no name match, so C1 is the best fit.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2",
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 4749
+}

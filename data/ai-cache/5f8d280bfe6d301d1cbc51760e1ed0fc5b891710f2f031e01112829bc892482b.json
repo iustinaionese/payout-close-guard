@@ -1,0 +1,42 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "4d093c08519542e0",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"unidentified_receipt\",\"action\":\"investigate\",\"candidate_id\":null,\"explanation\":\"A 50.33 EUR credit arrived on 2026-11-09 from an unknown sender account with no end-to-end reference, and no partner candidate was found. The remittance text contains only a number and the sender name is a masked identifier, so no partner can be identified with enough confidence. Investigate the sender and the reference 20874 before booking anything.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\"],\"confidence\":0.85,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 438,
+  "output_tokens": 204,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00017302,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984138-JBtjgfLKGLKU0sBzpgPN",
+ "parsed": {
+  "category": "unidentified_receipt",
+  "action": "investigate",
+  "candidate_id": null,
+  "explanation": "A 50.33 EUR credit arrived on 2026-11-09 from an unknown sender account with no end-to-end reference, and no partner candidate was found. The remittance text contains only a number and the sender name is a masked identifier, so no partner can be identified with enough confidence. Investigate the sender and the reference 20874 before booking anything.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2046
+}

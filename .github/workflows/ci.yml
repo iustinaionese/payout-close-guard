@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Generate the synthetic month (same seed, same month)
+        run: npm run generate
+      - name: Run the close end to end with the offline stand-in
+        run: npm run close -- --fake
+      - run: npm test
+      - name: Score the reviewed run against the answer key (recorded answers, no API key)
+        run: npm run eval -- --mode replay --run web/public/demo/run.json
+      - run: npm run build:web

@@ -1,0 +1,42 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "372419a520dbbbce",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"partial_credit_limit\",\"action\":\"reissue_remainder\",\"candidate_id\":null,\"explanation\":\"The processor executed 119.78 RON against a batch amount of 178.34 RON, leaving a difference of 58.56 RON. The beneficiary bank's status detail says the credit was partial because the beneficiary account limit was reached, and the difference does not equal the contract fee of 1.50 RON. Re-issue the unpaid remainder of 58.56 RON to the partner.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\",\"F6\"],\"cited_evidence\":[\"E2\",\"U1\"],\"confidence\":0.85,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 649,
+  "output_tokens": 441,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00031262,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984105-8nQRtSppiRC39a3EWPHa",
+ "parsed": {
+  "category": "partial_credit_limit",
+  "action": "reissue_remainder",
+  "candidate_id": null,
+  "explanation": "The processor executed 119.78 RON against a batch amount of 178.34 RON, leaving a difference of 58.56 RON. The beneficiary bank's status detail says the credit was partial because the beneficiary account limit was reached, and the difference does not equal the contract fee of 1.50 RON. Re-issue the unpaid remainder of 58.56 RON to the partner.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3649
+}

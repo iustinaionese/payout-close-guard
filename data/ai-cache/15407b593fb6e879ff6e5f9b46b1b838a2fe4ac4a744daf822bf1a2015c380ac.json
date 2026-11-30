@@ -1,0 +1,43 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "c75063d837d64dfb",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_full\",\"action\":\"apply_to_balance\",\"candidate_id\":\"C1\",\"explanation\":\"The received amount of 2285.77 PLN matches partner P_1fa871's outstanding debt exactly (received_minus_debt 0, 100% of debt), and the partner name appears in the remittance text. The sender IBAN does not match the partner, so the payment should be checked against the partner's bank details before it is applied.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\",\"C1\"],\"confidence\":0.8,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 702,
+  "output_tokens": 825,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00050992,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984182-GX3PwZmevZGSQe7u0IGO",
+ "parsed": {
+  "category": "repayment_full",
+  "action": "apply_to_balance",
+  "candidate_id": "C1",
+  "explanation": "The received amount of 2285.77 PLN matches partner P_1fa871's outstanding debt exactly (received_minus_debt 0, 100% of debt), and the partner name appears in the remittance text. The sender IBAN does not match the partner, so the payment should be checked against the partner's bank details before it is applied.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2",
+   "C1"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 4989
+}

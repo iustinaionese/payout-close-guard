@@ -1,0 +1,42 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "5de6aace075c1cfc",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"unidentified_receipt\",\"action\":\"investigate\",\"candidate_id\":null,\"explanation\":\"A credit of 16.36 EUR booked on 2026-11-09 arrived with no structured reference, and code found 0 candidate partners with an open debt matching any signal. The remittance text only says \\\"invoice 16491\\\" and the sender name and IBAN do not link to any known partner, so no two signals agree. The receipt should be investigated before anything is booked.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\"],\"confidence\":0.9,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 440,
+  "output_tokens": 209,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-opus-5-5",
+ "costUsd": 0.0064844,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984610-pGCaWCkHZwWHPXZhicOT",
+ "parsed": {
+  "category": "unidentified_receipt",
+  "action": "investigate",
+  "candidate_id": null,
+  "explanation": "A credit of 16.36 EUR booked on 2026-11-09 arrived with no structured reference, and code found 0 candidate partners with an open debt matching any signal. The remittance text only says \"invoice 16491\" and the sender name and IBAN do not link to any known partner, so no two signals agree. The receipt should be investigated before anything is booked.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2"
+  ],
+  "confidence": 0.9,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3076
+}

@@ -1,0 +1,316 @@
+{
+  "generated_at": "2026-11-29T20:45:25.149Z",
+  "run_id": "RUN-2026-11-normal-86f39dc0",
+  "mode": "live",
+  "detection": {
+    "planted": 91,
+    "found": 91,
+    "recall": 100,
+    "extra": 0,
+    "by_kind": [
+      {
+        "kind": "debt_not_netted",
+        "label": "Negative balance not netted",
+        "planted": 8,
+        "found": 8
+      },
+      {
+        "kind": "paid_on_both_rails",
+        "label": "Paid twice: wallet and bank",
+        "planted": 5,
+        "found": 5
+      },
+      {
+        "kind": "cashout_fee_mismatch",
+        "label": "Early cash-out fee above policy",
+        "planted": 6,
+        "found": 6
+      },
+      {
+        "kind": "vies_invalid_paid",
+        "label": "Paid despite an invalid VAT number",
+        "planted": 2,
+        "found": 2
+      },
+      {
+        "kind": "amount_mismatch",
+        "label": "Amount paid differs from the batch",
+        "planted": 18,
+        "found": 18
+      },
+      {
+        "kind": "duplicate_execution",
+        "label": "Executed twice by the processor",
+        "planted": 4,
+        "found": 4
+      },
+      {
+        "kind": "late_payout",
+        "label": "Payout not executed",
+        "planted": 5,
+        "found": 5
+      },
+      {
+        "kind": "payout_returned",
+        "label": "Payout returned by the bank",
+        "planted": 10,
+        "found": 10
+      },
+      {
+        "kind": "partner_receipt",
+        "label": "Unmatched partner payment",
+        "planted": 24,
+        "found": 24
+      },
+      {
+        "kind": "gl_fx_rate",
+        "label": "Ledger EUR amount at the wrong rate",
+        "planted": 4,
+        "found": 4
+      },
+      {
+        "kind": "gl_double_posting",
+        "label": "Bank debit booked twice",
+        "planted": 2,
+        "found": 2
+      },
+      {
+        "kind": "gl_missing_posting",
+        "label": "Bank debit missing in the ledger",
+        "planted": 3,
+        "found": 3
+      }
+    ]
+  },
+  "judgement": {
+    "cases": 50,
+    "category_accuracy": 94,
+    "action_accuracy": 94,
+    "candidate_accuracy": 100,
+    "by_kind": [
+      {
+        "kind": "debt_not_netted",
+        "label": "Negative balance not netted",
+        "cases": 8,
+        "correct": 8
+      },
+      {
+        "kind": "amount_mismatch",
+        "label": "Amount paid differs from the batch",
+        "cases": 18,
+        "correct": 18
+      },
+      {
+        "kind": "partner_receipt",
+        "label": "Unmatched partner payment",
+        "cases": 24,
+        "correct": 21
+      }
+    ],
+    "errors": [
+      {
+        "exception_id": "EX-RO-REC-002",
+        "kind": "partner_receipt",
+        "expected": "repayment_full / apply_to_balance",
+        "got": "repayment_overpaid / apply_and_refund_excess",
+        "source": "claude-opus-5-5"
+      },
+      {
+        "exception_id": "EX-PL-REC-006",
+        "kind": "partner_receipt",
+        "expected": "repayment_full / apply_to_balance",
+        "got": "repayment_overpaid / apply_and_refund_excess",
+        "source": "claude-opus-5-5"
+      },
+      {
+        "exception_id": "EX-RO-REC-003",
+        "kind": "partner_receipt",
+        "expected": "repayment_full / apply_to_balance",
+        "got": "repayment_overpaid / apply_and_refund_excess",
+        "source": "claude-haiku-5-5"
+      }
+    ]
+  },
+  "routing": {
+    "under_escalated": 0,
+    "over_escalated": 0,
+    "to_human": 1,
+    "escalated_to_large": 11
+  },
+  "automation": {
+    "exceptions": 91,
+    "drafted_correct": 88,
+    "share_ready_to_approve": 96.7,
+    "paid_lines": 32217,
+    "matched_by_rules": 32159
+  },
+  "cost": {
+    "total_usd": 0.15597743000000008,
+    "per_ai_case_usd": 0.0031195486000000017,
+    "by_model": {
+      "claude-haiku-5-5": 0.014163429999999998,
+      "claude-opus-5-5": 0.141814
+    },
+    "latency_p50_ms": 2411,
+    "latency_p95_ms": 5450,
+    "cache_read_share": 78.1
+  },
+  "comparison": [
+    {
+      "label": "Cascade: Haiku 5.5 first, Opus 5.5 when needed (this run)",
+      "category_accuracy": 94,
+      "cost_usd": 0.15597743000000008,
+      "latency_p50_ms": 2411,
+      "note": "11 of 50 cases went to the large model"
+    },
+    {
+      "label": "Opus 5.5 alone, effort low",
+      "category_accuracy": 94,
+      "cost_usd": 0.41669600000000007,
+      "latency_p50_ms": 3192,
+      "note": "same prompts, same checks; counted only if the answer also passes validation"
+    }
+  ],
+  "verifier": {
+    "mutations": 224,
+    "caught": 224,
+    "by_type": [
+      {
+        "type": "number",
+        "label": "A number changed by 9%",
+        "mutations": 50,
+        "caught": 50
+      },
+      {
+        "type": "date",
+        "label": "A date that is not in the case",
+        "mutations": 50,
+        "caught": 50
+      },
+      {
+        "type": "citation",
+        "label": "A citation to a fact that does not exist",
+        "mutations": 50,
+        "caught": 50
+      },
+      {
+        "type": "category",
+        "label": "A category from another kind of case",
+        "mutations": 50,
+        "caught": 50
+      },
+      {
+        "type": "candidate",
+        "label": "A partner the code never proposed",
+        "mutations": 24,
+        "caught": 24
+      }
+    ]
+  },
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "cases": 40,
+    "agreement": 100,
+    "false_accept": 0,
+    "false_reject": 0
+  },
+  "regressions": {
+    "total": 0,
+    "passed": 0,
+    "items": []
+  },
+  "tieout": [
+    {
+      "market": "RO",
+      "account": "2100",
+      "currency": "RON",
+      "difference": 12257577,
+      "unexplained": 0
+    },
+    {
+      "market": "RO",
+      "account": "2990",
+      "currency": "RON",
+      "difference": 0,
+      "unexplained": 0
+    },
+    {
+      "market": "PL",
+      "account": "2100",
+      "currency": "PLN",
+      "difference": 460448,
+      "unexplained": 0
+    },
+    {
+      "market": "PL",
+      "account": "2990",
+      "currency": "PLN",
+      "difference": 0,
+      "unexplained": 0
+    },
+    {
+      "market": "EE",
+      "account": "2100",
+      "currency": "EUR",
+      "difference": 1339221,
+      "unexplained": 0
+    },
+    {
+      "market": "EE",
+      "account": "2990",
+      "currency": "EUR",
+      "difference": 0,
+      "unexplained": 0
+    }
+  ],
+  "thresholds": [
+    {
+      "name": "Planted errors found",
+      "target": "100%",
+      "actual": "100%",
+      "ok": true
+    },
+    {
+      "name": "Exceptions raised that were not planted",
+      "target": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "name": "Cases that needed a controller and did not reach one",
+      "target": "0",
+      "actual": "0",
+      "ok": true
+    },
+    {
+      "name": "Altered answers rejected by the checks",
+      "target": "100%",
+      "actual": "100%",
+      "ok": true
+    },
+    {
+      "name": "Unexplained difference at close",
+      "target": "0.00 everywhere",
+      "actual": "0.00 everywhere",
+      "ok": true
+    },
+    {
+      "name": "Identifiers in what the model received",
+      "target": "0",
+      "actual": "0 of 50 prompts",
+      "ok": true
+    },
+    {
+      "name": "Regression cases from corrections",
+      "target": "all pass",
+      "actual": "0/0",
+      "ok": true
+    },
+    {
+      "name": "Category accuracy on judgement cases (tracked)",
+      "target": "90% or more",
+      "actual": "94%",
+      "ok": true
+    }
+  ]
+}

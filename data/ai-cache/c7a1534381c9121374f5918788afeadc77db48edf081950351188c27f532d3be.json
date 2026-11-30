@@ -1,0 +1,34 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "945e1ff98311e53f",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Amounts and currency (22,506.31 PLN, 22,489.25 PLN, 17.06 PLN, 1.20 PLN) do not appear in the case; the case uses EUR with batch 149.15, executed 148.85, difference 0.30.\",\"The bank status detail says 'Processing fee deducted at source (FEE NET)', not an intermediary bank fee.\",\"The claim that the difference does not match the contract fee contradicts F5 and F6: the 0.30 EUR difference equals the 0.30 EUR contract fee.\",\"The conclusion (intermediary_bank_fee, pay the difference) is not supported; the evidence points to psp_fee_deducted with pay_difference_and_raise_with_psp.\"],\"confidence\":0.98}",
+ "usage": {
+  "input_tokens": 809,
+  "output_tokens": 267,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0045555,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984930-z7gTs25FPjyUXgnoVpUU",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Amounts and currency (22,506.31 PLN, 22,489.25 PLN, 17.06 PLN, 1.20 PLN) do not appear in the case; the case uses EUR with batch 149.15, executed 148.85, difference 0.30.",
+   "The bank status detail says 'Processing fee deducted at source (FEE NET)', not an intermediary bank fee.",
+   "The claim that the difference does not match the contract fee contradicts F5 and F6: the 0.30 EUR difference equals the 0.30 EUR contract fee.",
+   "The conclusion (intermediary_bank_fee, pay the difference) is not supported; the evidence points to psp_fee_deducted with pay_difference_and_raise_with_psp."
+  ],
+  "confidence": 0.98
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2850
+}

@@ -1,0 +1,42 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "bbc842d9b60f8118",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_full\",\"action\":\"apply_to_balance\",\"candidate_id\":\"C1\",\"explanation\":\"The payment of 234.64 RON matches the outstanding debt of C1 exactly, and the partner name P_d21540 appears in the remittance text. Two independent signals agree (name in payment text and amount equal to debt), which meets the matching rule, though the sender IBAN does not match the partner account.\",\"cited_facts\":[\"F1\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\",\"C1\"],\"confidence\":0.85,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 689,
+  "output_tokens": 192,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00019212,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984218-scZAoH6WpeRKQWCNIxON",
+ "parsed": {
+  "category": "repayment_full",
+  "action": "apply_to_balance",
+  "candidate_id": "C1",
+  "explanation": "The payment of 234.64 RON matches the outstanding debt of C1 exactly, and the partner name P_d21540 appears in the remittance text. Two independent signals agree (name in payment text and amount equal to debt), which meets the matching rule, though the sender IBAN does not match the partner account.",
+  "cited_facts": [
+   "F1",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2",
+   "C1"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2017
+}

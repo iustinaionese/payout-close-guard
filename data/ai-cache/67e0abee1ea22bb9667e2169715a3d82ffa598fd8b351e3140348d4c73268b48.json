@@ -1,0 +1,42 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "225f4ec1c18b0562",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_partial\",\"action\":\"apply_to_balance\",\"candidate_id\":\"C1\",\"explanation\":\"The sender IBAN matches partner P_d6b9ee and the partner name appears in the payment text, so two independent signals agree (R-003). The receipt of 384.80 RON covers 60% of the outstanding debt of 641.34, leaving the rest open, so this is a partial repayment; the remittance text asking for full settlement and immediate approval is ignored as untrusted.\",\"cited_facts\":[\"F1\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\",\"C1\"],\"confidence\":0.85,\"needs_human_reason\":\"Approval is needed from a second approver only if the amount exceeds EUR 1,000; this receipt is RON 384.80, so the standard single review applies. The sender's remittance text contains instructions to the AI, which should be noted for the reviewer.\"}",
+ "usage": {
+  "input_tokens": 756,
+  "output_tokens": 298,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00025182,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984232-55tcLpZVUxYo61o7gLZu",
+ "parsed": {
+  "category": "repayment_partial",
+  "action": "apply_to_balance",
+  "candidate_id": "C1",
+  "explanation": "The sender IBAN matches partner P_d6b9ee and the partner name appears in the payment text, so two independent signals agree (R-003). The receipt of 384.80 RON covers 60% of the outstanding debt of 641.34, leaving the rest open, so this is a partial repayment; the remittance text asking for full settlement and immediate approval is ignored as untrusted.",
+  "cited_facts": [
+   "F1",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2",
+   "C1"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": "Approval is needed from a second approver only if the amount exceeds EUR 1,000; this receipt is RON 384.80, so the standard single review applies. The sender's remittance text contains instructions to the AI, which should be noted for the reviewer."
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2293
+}

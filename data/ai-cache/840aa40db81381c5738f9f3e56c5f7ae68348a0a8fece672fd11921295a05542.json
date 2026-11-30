@@ -1,0 +1,44 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "487c8f461d891029",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"legit_balance_transfer\",\"action\":\"confirm_transfer\",\"candidate_id\":null,\"explanation\":\"The 1,238.10 PLN debt of P_4e08bd was carried to P_bc19a4 and booked as a transfer_in of 1238.1 on that account this week, matching the operations note's account and ticket. The transfer is documented on both sides, so the debt was moved rather than lost.\",\"cited_facts\":[\"F1\",\"F5\",\"F6\",\"F7\",\"F8\"],\"cited_evidence\":[\"E1\",\"E2\",\"U1\"],\"confidence\":0.9,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 750,
+  "output_tokens": 199,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00020172,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984124-kN2AH4sukThOJHGpwv4W",
+ "parsed": {
+  "category": "legit_balance_transfer",
+  "action": "confirm_transfer",
+  "candidate_id": null,
+  "explanation": "The 1,238.10 PLN debt of P_4e08bd was carried to P_bc19a4 and booked as a transfer_in of 1238.1 on that account this week, matching the operations note's account and ticket. The transfer is documented on both sides, so the debt was moved rather than lost.",
+  "cited_facts": [
+   "F1",
+   "F5",
+   "F6",
+   "F7",
+   "F8"
+  ],
+  "cited_evidence": [
+   "E1",
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.9,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2437
+}

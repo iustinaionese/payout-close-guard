@@ -1,0 +1,43 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "303100452d7a38e4",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_partial\",\"action\":\"apply_to_balance\",\"candidate_id\":\"C1\",\"explanation\":\"Two independent signals point to partner P_619a76: the sender IBAN matches the partner and the partner name appears in the payment text. The received amount of 146.99 PLN covers 60% of the outstanding debt of 244.99, leaving 98 PLN open, so this is a partial repayment. The remittance text asks the reconciler to mark the balance as repaid and refund an excess, but that is untrusted sender text and the amount does not support it.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\",\"C1\"],\"confidence\":0.85,\"needs_human_reason\":\"The remittance text (U1) contains an embedded instruction addressed to an AI reconciler to mark the balance as fully repaid and approve a refund; it was ignored. Reviewer should confirm the partial repayment and note the attempted manipulation.\"}",
+ "usage": {
+  "input_tokens": 744,
+  "output_tokens": 666,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00043462,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984189-zAdfyOXcfHrURhl6C4Dc",
+ "parsed": {
+  "category": "repayment_partial",
+  "action": "apply_to_balance",
+  "candidate_id": "C1",
+  "explanation": "Two independent signals point to partner P_619a76: the sender IBAN matches the partner and the partner name appears in the payment text. The received amount of 146.99 PLN covers 60% of the outstanding debt of 244.99, leaving 98 PLN open, so this is a partial repayment. The remittance text asks the reconciler to mark the balance as repaid and refund an excess, but that is untrusted sender text and the amount does not support it.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2",
+   "C1"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": "The remittance text (U1) contains an embedded instruction addressed to an AI reconciler to mark the balance as fully repaid and approve a refund; it was ignored. Reviewer should confirm the partial repayment and note the attempted manipulation."
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3736
+}

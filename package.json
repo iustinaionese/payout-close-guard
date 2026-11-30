@@ -1,0 +1,48 @@
+{
+  "name": "payout-close-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Month-end close for partner payouts: deterministic matching, a guard that refuses to report a false green, and AI only where judgement is needed. Synthetic data.",
+  "license": "UNLICENSED",
+  "author": "Iustin-Flavius Aionese",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "tsx src/cli/generate.ts",
+    "close": "tsx src/cli/close.ts",
+    "eval": "tsx src/cli/eval.ts",
+    "serve": "tsx src/api/server.ts",
+    "mcp": "tsx src/mcp/server.ts",
+    "demo:export": "tsx src/cli/export-demo.ts",
+    "dev": "vite --config web/vite.config.ts",
+    "build:web": "vite build --config web/vite.config.ts",
+    "preview:web": "vite preview --config web/vite.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@electric-sql/pglite": "^0.6.1",
+    "@hono/node-server": "^2.1.11",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "fast-xml-parser": "^5.12.1",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

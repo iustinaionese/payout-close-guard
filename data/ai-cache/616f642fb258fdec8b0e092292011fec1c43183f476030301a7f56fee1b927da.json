@@ -1,0 +1,40 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "80181c565fb82000",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_partial\",\"action\":\"apply_to_balance\",\"candidate_id\":\"C1\",\"explanation\":\"The sender IBAN matches partner P_2c748d and the partner's name appears in the payment text (\\\"Spłata zadłużenia tydz. 47 P_2c748d\\\"), giving two independent signals for C1. The 40.86 PLN received covers 40.5 of the 100.94 debt, leaving -60.08 against it, so the remainder stays open. C2 and C3 match only on amount, with no IBAN or name match, which is a single signal.\",\"cited_facts\":[\"F1\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\"],\"confidence\":0.85,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 695,
+  "output_tokens": 238,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-opus-5-5",
+ "costUsd": 0.0080844,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984542-4BIfR5ZVu2RSWkYXqc3E",
+ "parsed": {
+  "category": "repayment_partial",
+  "action": "apply_to_balance",
+  "candidate_id": "C1",
+  "explanation": "The sender IBAN matches partner P_2c748d and the partner's name appears in the payment text (\"Spłata zadłużenia tydz. 47 P_2c748d\"), giving two independent signals for C1. The 40.86 PLN received covers 40.5 of the 100.94 debt, leaving -60.08 against it, so the remainder stays open. C2 and C3 match only on amount, with no IBAN or name match, which is a single signal.",
+  "cited_facts": [
+   "F1"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3277
+}

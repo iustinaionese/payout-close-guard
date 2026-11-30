@@ -1,0 +1,41 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "ba4678e85cc39222",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"netting_error\",\"action\":\"recover_via_netting\",\"candidate_id\":null,\"explanation\":\"The partner carried a negative balance of 17.45 EUR into week W45, yet the full net earnings of 269.03 EUR were paid and the carried-forward balance is 0. There is no operations note and no matching transfer booked on that account this week, so the debt was not moved legitimately and was not netted.\",\"cited_facts\":[\"F1\",\"F2\",\"F5\",\"F6\"],\"cited_evidence\":[\"E1\"],\"confidence\":0.9,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 421,
+  "output_tokens": 187,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00016282,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984120-mfPjDuFhSTBJsZiY3JEs",
+ "parsed": {
+  "category": "netting_error",
+  "action": "recover_via_netting",
+  "candidate_id": null,
+  "explanation": "The partner carried a negative balance of 17.45 EUR into week W45, yet the full net earnings of 269.03 EUR were paid and the carried-forward balance is 0. There is no operations note and no matching transfer booked on that account this week, so the debt was not moved legitimately and was not netted.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F5",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E1"
+  ],
+  "confidence": 0.9,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 1844
+}

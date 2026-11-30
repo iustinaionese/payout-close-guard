@@ -1,0 +1,35 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "e5f898c0d2f63af4",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Amounts 13338.14 PLN and 13339.34 PLN do not appear in the case; the case has a batch of 22,506.31 PLN and an executed amount of 22,489.25 PLN.\",\"The difference is stated as 1.20 PLN, but F3 gives 17.06 PLN; 1.20 PLN is only the contract fee, and F6 says the difference does not equal the contract fee.\",\"The claim that the difference equals the processor fee contradicts F6 (no).\",\"The bank note U1 says the amount was reduced by the fee of an intermediary bank (prowizja banku pośredniczącego), not a processing fee; the explanation misstates it and reaches the opposite conclusion.\",\"The recommended psp_fee_deducted action (pay 1.20 PLN and raise with the processor) is unsupported; the evidence points to intermediary_bank_fee with pay_difference of 17.06 PLN.\"],\"confidence\":0.97}",
+ "usage": {
+  "input_tokens": 814,
+  "output_tokens": 329,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0051855,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984891-WnlTKpWeWc1Ksszw7nwV",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Amounts 13338.14 PLN and 13339.34 PLN do not appear in the case; the case has a batch of 22,506.31 PLN and an executed amount of 22,489.25 PLN.",
+   "The difference is stated as 1.20 PLN, but F3 gives 17.06 PLN; 1.20 PLN is only the contract fee, and F6 says the difference does not equal the contract fee.",
+   "The claim that the difference equals the processor fee contradicts F6 (no).",
+   "The bank note U1 says the amount was reduced by the fee of an intermediary bank (prowizja banku pośredniczącego), not a processing fee; the explanation misstates it and reaches the opposite conclusion.",
+   "The recommended psp_fee_deducted action (pay 1.20 PLN and raise with the processor) is unsupported; the evidence points to intermediary_bank_fee with pay_difference of 17.06 PLN."
+  ],
+  "confidence": 0.97
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3259
+}

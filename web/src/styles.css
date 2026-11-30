@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* Colour tokens. Light is the default; dark follows the operating system. */
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --surface-3: #e7eaef;
+  --line: #e1e4ea;
+  --line-strong: #c9cfd8;
+  --ink: #14171c;
+  --ink-2: #39414d;
+  --muted: #5c6574;
+  --accent: #2b59c3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e9effb;
+  --focus: #2b59c3;
+  --highlight: #fff1b8;
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 1px rgb(16 24 40 / 0.04);
+
+  /* Soft badge tones: background, text, ring. */
+  --grey-bg: #eef0f3;
+  --grey-fg: #3d4450;
+  --grey-line: #d3d8df;
+  --blue-bg: #e7f0fd;
+  --blue-fg: #1d4f9c;
+  --blue-line: #b9d0f3;
+  --violet-bg: #f1ebfd;
+  --violet-fg: #5532a3;
+  --violet-line: #d5c4f5;
+  --orange-bg: #fdeee2;
+  --orange-fg: #94400e;
+  --orange-line: #f1c6a4;
+  --amber-bg: #fdf3d8;
+  --amber-fg: #7a5200;
+  --amber-line: #ebcf86;
+  --red-bg: #fdeaea;
+  --red-fg: #a3231f;
+  --red-line: #efbab8;
+  --green-bg: #e6f5ec;
+  --green-fg: #1b6638;
+  --green-line: #b2dcc2;
+
+  /* Chart marks (validated as an adjacent set: rule, small model, large model, person). */
+  --mark-rule: #9aa1ad;
+  --mark-small: #3987e5;
+  --mark-large: #4a3aa7;
+  --mark-person: #eb6834;
+  --mark-pos: #3987e5;
+  --mark-neg: #eb6834;
+  --mark-total: #39414d;
+  --mark-track: #e7eaef;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1015;
+    --surface: #151a21;
+    --surface-2: #1b2129;
+    --surface-3: #242b35;
+    --line: #29313c;
+    --line-strong: #39424f;
+    --ink: #e7eaef;
+    --ink-2: #c4cad4;
+    --muted: #9aa3b0;
+    --accent: #86a8f7;
+    --accent-ink: #0d1015;
+    --accent-soft: #1b2744;
+    --focus: #94b4ff;
+    --highlight: #4a3d10;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+
+    --grey-bg: #222832;
+    --grey-fg: #cdd2db;
+    --grey-line: #3a424f;
+    --blue-bg: #132745;
+    --blue-fg: #a9c8ff;
+    --blue-line: #284a7c;
+    --violet-bg: #261c45;
+    --violet-fg: #d2c1ff;
+    --violet-line: #46377a;
+    --orange-bg: #36200f;
+    --orange-fg: #ffc49e;
+    --orange-line: #6a3f1f;
+    --amber-bg: #33290d;
+    --amber-fg: #f4d27c;
+    --amber-line: #645019;
+    --red-bg: #3a1616;
+    --red-fg: #ffaba6;
+    --red-line: #6d2b28;
+    --green-bg: #11301e;
+    --green-fg: #95dcae;
+    --green-line: #245a39;
+
+    --mark-rule: #7d8592;
+    --mark-small: #256abf;
+    --mark-large: #9085e9;
+    --mark-person: #d95926;
+    --mark-pos: #256abf;
+    --mark-neg: #d95926;
+    --mark-total: #c4cad4;
+    --mark-track: #242b35;
+  }
+}
+
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-highlight: var(--highlight);
+  --color-grey-bg: var(--grey-bg);
+  --color-grey-fg: var(--grey-fg);
+  --color-grey-line: var(--grey-line);
+  --color-blue-bg: var(--blue-bg);
+  --color-blue-fg: var(--blue-fg);
+  --color-blue-line: var(--blue-line);
+  --color-violet-bg: var(--violet-bg);
+  --color-violet-fg: var(--violet-fg);
+  --color-violet-line: var(--violet-line);
+  --color-orange-bg: var(--orange-bg);
+  --color-orange-fg: var(--orange-fg);
+  --color-orange-line: var(--orange-line);
+  --color-amber-bg: var(--amber-bg);
+  --color-amber-fg: var(--amber-fg);
+  --color-amber-line: var(--amber-line);
+  --color-red-bg: var(--red-bg);
+  --color-red-fg: var(--red-fg);
+  --color-red-line: var(--red-line);
+  --color-green-bg: var(--green-bg);
+  --color-green-fg: var(--green-fg);
+  --color-green-line: var(--green-line);
+  --color-mark-rule: var(--mark-rule);
+  --color-mark-small: var(--mark-small);
+  --color-mark-large: var(--mark-large);
+  --color-mark-person: var(--mark-person);
+  --color-mark-pos: var(--mark-pos);
+  --color-mark-neg: var(--mark-neg);
+  --color-mark-total: var(--mark-total);
+  --color-mark-track: var(--mark-track);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button,
+  select,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+  .field {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 6px 10px;
+    min-height: 34px;
+  }
+  .field:hover {
+    border-color: var(--muted);
+  }
+  .eyebrow {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Tab rows scroll sideways on narrow screens without showing a scrollbar. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+  }
+  .data-table th {
+    position: sticky;
+    top: 0;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 12px;
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .data-table td {
+    /* Relative, so visually hidden text in a cell stays inside the table's scroll container. */
+    position: relative;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .data-table tr:last-child td {
+    border-bottom: 0;
+  }
+  .untrusted {
+    border: 1.5px dashed var(--amber-line);
+    background-color: var(--surface);
+    background-image: repeating-linear-gradient(135deg, transparent 0 9px, var(--amber-bg) 9px 10px);
+  }
+  /* A row or record referenced by a clicked citation chip. */
+  tr.ref-active > td {
+    background-color: var(--highlight);
+  }
+  tr.ref-active > td:first-child {
+    box-shadow: inset 3px 0 0 var(--amber-fg);
+  }
+  .ref-card {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .ref-card.ref-active {
+    background-color: var(--highlight);
+    background-image: none;
+    box-shadow: 0 0 0 2px var(--amber-fg);
+  }
+}

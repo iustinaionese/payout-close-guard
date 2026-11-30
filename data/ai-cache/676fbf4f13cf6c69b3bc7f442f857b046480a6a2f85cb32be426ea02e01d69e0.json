@@ -1,0 +1,41 @@
+{
+ "request": {
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "ecf6ccca65c3140b",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_overpaid\",\"action\":\"apply_and_refund_excess\",\"candidate_id\":\"C1\",\"explanation\":\"The sender account matches partner P_d46cfe, and both the sender name and the remittance text (\\\"zwrot salda ujemnego P_d46cfe\\\", a negative balance repayment) name that partner, so two independent signals agree on C1. The payment of 161.58 PLN exceeds C1's outstanding debt of 32.64 by 128.94, which must be refunded. C2 and C3 match only on amount (one signal each), so they do not qualify.\",\"cited_facts\":[\"F1\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\"],\"confidence\":0.8,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 694,
+  "output_tokens": 246,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-opus-5-5",
+ "costUsd": 0.0082404,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984583-ae0vDoi8MjiMA0O5m3xU",
+ "parsed": {
+  "category": "repayment_overpaid",
+  "action": "apply_and_refund_excess",
+  "candidate_id": "C1",
+  "explanation": "The sender account matches partner P_d46cfe, and both the sender name and the remittance text (\"zwrot salda ujemnego P_d46cfe\", a negative balance repayment) name that partner, so two independent signals agree on C1. The payment of 161.58 PLN exceeds C1's outstanding debt of 32.64 by 128.94, which must be refunded. C2 and C3 match only on amount (one signal each), so they do not qualify.",
+  "cited_facts": [
+   "F1",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 4072
+}

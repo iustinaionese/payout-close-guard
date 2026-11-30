@@ -1,0 +1,44 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "137733df582f5c9b",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"intermediary_bank_fee\",\"action\":\"pay_difference\",\"candidate_id\":null,\"explanation\":\"The batch amount was 200.10 PLN and the processor executed 194.57 PLN, a difference of 5.53 PLN. The beneficiary bank status detail says an intermediary bank charge of 5.53 was deducted, and the difference does not equal the 1.20 PLN processor contract fee, so the processor fee explanation does not apply. Pay the partner the 5.53 PLN difference under the full-earnings rule.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\",\"F5\",\"F6\"],\"cited_evidence\":[\"E1\",\"E2\",\"U1\"],\"confidence\":0.8,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 648,
+  "output_tokens": 243,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00021352,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984091-KuGb0aCbviVwm2UaawdH",
+ "parsed": {
+  "category": "intermediary_bank_fee",
+  "action": "pay_difference",
+  "candidate_id": null,
+  "explanation": "The batch amount was 200.10 PLN and the processor executed 194.57 PLN, a difference of 5.53 PLN. The beneficiary bank status detail says an intermediary bank charge of 5.53 was deducted, and the difference does not equal the 1.20 PLN processor contract fee, so the processor fee explanation does not apply. Pay the partner the 5.53 PLN difference under the full-earnings rule.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3",
+   "F5",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E1",
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2244
+}

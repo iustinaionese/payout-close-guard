@@ -1,0 +1,34 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "378045e56a894a89",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Amounts 13338.14 PLN, 13339.34 PLN and difference 1.20 PLN do not appear in the case; the case is in EUR with batch 5,282.62, executed 5,276.95, difference 5.67.\",\"Claims the difference equals the processor fee, but F6 says no (fee is 0.30 EUR).\",\"Misstates the bank note: U1 says 'Intermediary bank charges deducted (5.67)', not a processing fee, so the cause is intermediary_bank_fee, not psp_fee_deducted.\",\"Recommended action (pay difference and raise fee with processor) is wrong; should be pay_difference for an intermediary bank fee.\"],\"confidence\":0.98}",
+ "usage": {
+  "input_tokens": 803,
+  "output_tokens": 249,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0043635,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984920-c2mjaujho290EkkLHWW7",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Amounts 13338.14 PLN, 13339.34 PLN and difference 1.20 PLN do not appear in the case; the case is in EUR with batch 5,282.62, executed 5,276.95, difference 5.67.",
+   "Claims the difference equals the processor fee, but F6 says no (fee is 0.30 EUR).",
+   "Misstates the bank note: U1 says 'Intermediary bank charges deducted (5.67)', not a processing fee, so the cause is intermediary_bank_fee, not psp_fee_deducted.",
+   "Recommended action (pay difference and raise fee with processor) is wrong; should be pay_difference for an intermediary bank fee."
+  ],
+  "confidence": 0.98
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2179
+}

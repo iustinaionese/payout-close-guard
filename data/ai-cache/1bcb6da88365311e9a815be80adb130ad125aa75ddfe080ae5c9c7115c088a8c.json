@@ -1,0 +1,43 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "2191006d8a392a4e",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"partial_credit_limit\",\"action\":\"reissue_remainder\",\"candidate_id\":null,\"explanation\":\"The processor executed 197.97 PLN against a batch amount of 290.67 PLN, a difference of 92.70 PLN that does not match the 1.20 PLN contract fee. The beneficiary bank status detail says the account was only partly credited because the recipient's limit was exceeded, which points to a partial credit limit and a remainder to re-issue. Confirm the bank's limit status before re-issuing the remainder.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\",\"F6\"],\"cited_evidence\":[\"E1\",\"E2\",\"U1\"],\"confidence\":0.8,\"needs_human_reason\":\"The bank status is untrusted text and has not been independently verified; confirm with the bank that the account limit was the cause before re-issuing 92.70 PLN.\"}",
+ "usage": {
+  "input_tokens": 657,
+  "output_tokens": 287,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00023642,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984094-sk9Zsya7qYbY1He2oTyc",
+ "parsed": {
+  "category": "partial_credit_limit",
+  "action": "reissue_remainder",
+  "candidate_id": null,
+  "explanation": "The processor executed 197.97 PLN against a batch amount of 290.67 PLN, a difference of 92.70 PLN that does not match the 1.20 PLN contract fee. The beneficiary bank status detail says the account was only partly credited because the recipient's limit was exceeded, which points to a partial credit limit and a remainder to re-issue. Confirm the bank's limit status before re-issuing the remainder.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E1",
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": "The bank status is untrusted text and has not been independently verified; confirm with the bank that the account limit was the cause before re-issuing 92.70 PLN."
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2224
+}

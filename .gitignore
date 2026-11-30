@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and builds
+node_modules/
+dist/
+web/dist/
+
+# generated data and local run state (regenerated from the seed)
+data/generated/
+data/out/
+data/live/
+pgdata/
+
+# logs and OS noise
+*.log
+.DS_Store
+Thumbs.db

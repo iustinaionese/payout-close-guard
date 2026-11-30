@@ -1,0 +1,35 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "197c511ddba35ffd",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Amounts 22,506.31 PLN, 22,489.25 PLN and 17.06 PLN do not match the case: batch 1,064.89 RON, executed 760.14 RON, difference 304.75 RON.\",\"Currency is wrong: the case is in RON, not PLN.\",\"Contract fee of 1.20 PLN is invented; F5 says 1.50 RON.\",\"The bank status detail (U1) says partial credit because the beneficiary account limit was reached, not an intermediary bank fee; the explanation misstates it.\",\"Recommended category and action (intermediary_bank_fee, pay_difference) contradict the evidence, which points to partial_credit_limit with reissue_remainder.\"],\"confidence\":0.98}",
+ "usage": {
+  "input_tokens": 814,
+  "output_tokens": 257,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0044655,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984939-mJ0Y1ptCsEVjn5MUy2JB",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Amounts 22,506.31 PLN, 22,489.25 PLN and 17.06 PLN do not match the case: batch 1,064.89 RON, executed 760.14 RON, difference 304.75 RON.",
+   "Currency is wrong: the case is in RON, not PLN.",
+   "Contract fee of 1.20 PLN is invented; F5 says 1.50 RON.",
+   "The bank status detail (U1) says partial credit because the beneficiary account limit was reached, not an intermediary bank fee; the explanation misstates it.",
+   "Recommended category and action (intermediary_bank_fee, pay_difference) contradict the evidence, which points to partial_credit_limit with reissue_remainder."
+  ],
+  "confidence": 0.98
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2833
+}

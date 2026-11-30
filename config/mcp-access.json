@@ -1,0 +1,23 @@
+{
+  "note": "Demo tokens for the read-only MCP server. Only SHA-256 hashes are stored; in production tokens come from the identity provider.",
+  "tokens": [
+    {
+      "token_sha256": "257c36796f3c6ef4df0ae1735e4f539beee0fd3b7dace310945f06a20a92c7b2",
+      "name": "Finance lead (demo)",
+      "role": "lead",
+      "markets": [
+        "RO",
+        "PL",
+        "EE"
+      ]
+    },
+    {
+      "token_sha256": "6e4a6cc0511bb4e33e16b2d729255504f40c6b47cdf5165f1708ad49f54f6f0f",
+      "name": "Poland analyst (demo)",
+      "role": "analyst",
+      "markets": [
+        "PL"
+      ]
+    }
+  ]
+}

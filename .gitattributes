@@ -1,0 +1,6 @@
+# Text files keep LF on every platform: prompts are built from the rulebook, and the
+# recorded model answers are keyed by the exact prompt, so CRLF on checkout would miss them.
+* text=auto eol=lf
+*.gif binary
+*.png binary
+*.jpg binary

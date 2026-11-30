@@ -1,0 +1,44 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "2226dc1571e0f154",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"unexplained_amount\",\"action\":\"investigate\",\"candidate_id\":null,\"explanation\":\"The batch amount was 273.41 EUR but the processor executed 266.52 EUR, a difference of 6.89 EUR that does not equal the contract fee of 0.30 EUR. The only bank status detail is 'Executed', which says nothing about the cause, so no intermediary fee or processor deduction can be confirmed.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\",\"F5\",\"F6\"],\"cited_evidence\":[\"E1\",\"E2\",\"U1\"],\"confidence\":0.8,\"needs_human_reason\":\"Status detail is only 'Executed' and the difference is not explained by the contract fee; the processor and the beneficiary bank need to be asked what caused the 6.89 EUR shortfall.\"}",
+ "usage": {
+  "input_tokens": 632,
+  "output_tokens": 266,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00022342,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984085-lfirZaWuRhDTy6mXzbdu",
+ "parsed": {
+  "category": "unexplained_amount",
+  "action": "investigate",
+  "candidate_id": null,
+  "explanation": "The batch amount was 273.41 EUR but the processor executed 266.52 EUR, a difference of 6.89 EUR that does not equal the contract fee of 0.30 EUR. The only bank status detail is 'Executed', which says nothing about the cause, so no intermediary fee or processor deduction can be confirmed.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3",
+   "F5",
+   "F6"
+  ],
+  "cited_evidence": [
+   "E1",
+   "E2",
+   "U1"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": "Status detail is only 'Executed' and the difference is not explained by the contract fee; the processor and the beneficiary bank need to be asked what caused the 6.89 EUR shortfall."
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2236
+}

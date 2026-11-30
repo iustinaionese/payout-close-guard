@@ -1,0 +1,42 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "ddb6c7ef3dc5eb8d",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_full\",\"action\":\"apply_to_balance\",\"candidate_id\":\"C1\",\"explanation\":\"The payment of 91.03 RON matches the outstanding debt of C1 exactly, and the partner ID P_9ddac0 appears in the remittance text and sender name. The sender IBAN does not match the partner, so the sender account is not a supporting signal, but two signals agree as required.\",\"cited_facts\":[\"F1\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\",\"C1\"],\"confidence\":0.8,\"needs_human_reason\":\"Sender IBAN does not match the partner account, so a Finance analyst should confirm the payer relationship before booking.\"}",
+ "usage": {
+  "input_tokens": 686,
+  "output_tokens": 225,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00020832,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984216-puShQmnfLMqYUV9o7rF3",
+ "parsed": {
+  "category": "repayment_full",
+  "action": "apply_to_balance",
+  "candidate_id": "C1",
+  "explanation": "The payment of 91.03 RON matches the outstanding debt of C1 exactly, and the partner ID P_9ddac0 appears in the remittance text and sender name. The sender IBAN does not match the partner, so the sender account is not a supporting signal, but two signals agree as required.",
+  "cited_facts": [
+   "F1",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2",
+   "C1"
+  ],
+  "confidence": 0.8,
+  "needs_human_reason": "Sender IBAN does not match the partner account, so a Finance analyst should confirm the payer relationship before booking."
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 1988
+}

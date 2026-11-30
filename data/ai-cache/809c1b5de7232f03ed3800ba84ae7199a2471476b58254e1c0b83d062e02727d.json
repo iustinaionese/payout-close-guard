@@ -1,0 +1,43 @@
+{
+ "request": {
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "schemaName": "assessment",
+  "user_sha": "80181c565fb82000",
+  "system_sha": "7d5e1a4a89b4cc70"
+ },
+ "text": "{\"category\":\"repayment_partial\",\"action\":\"apply_to_balance\",\"candidate_id\":\"C1\",\"explanation\":\"The sender IBAN matches partner P_2c748d and the partner name appears in the payment text, so two independent signals agree. The received amount of 40.86 PLN is 40.5 percent of the outstanding debt of 100.94 PLN, so the payment is a partial repayment and the rest stays open.\",\"cited_facts\":[\"F1\",\"F2\",\"F3\"],\"cited_evidence\":[\"E1\",\"U1\",\"U2\",\"C1\"],\"confidence\":0.85,\"needs_human_reason\":null}",
+ "usage": {
+  "input_tokens": 695,
+  "output_tokens": 197,
+  "cache_read_input_tokens": 2722,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-haiku-5-5",
+ "costUsd": 0.00019522,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984187-N2cB0a008uaDtzc5Ayyw",
+ "parsed": {
+  "category": "repayment_partial",
+  "action": "apply_to_balance",
+  "candidate_id": "C1",
+  "explanation": "The sender IBAN matches partner P_2c748d and the partner name appears in the payment text, so two independent signals agree. The received amount of 40.86 PLN is 40.5 percent of the outstanding debt of 100.94 PLN, so the payment is a partial repayment and the rest stays open.",
+  "cited_facts": [
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "cited_evidence": [
+   "E1",
+   "U1",
+   "U2",
+   "C1"
+  ],
+  "confidence": 0.85,
+  "needs_human_reason": null
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 2124
+}

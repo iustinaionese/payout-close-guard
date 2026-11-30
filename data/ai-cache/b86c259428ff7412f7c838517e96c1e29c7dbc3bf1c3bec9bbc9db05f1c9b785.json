@@ -1,0 +1,36 @@
+{
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "schemaName": "judge",
+  "user_sha": "622c21aac3609a5b",
+  "system_sha": "a61ef72208ed015b"
+ },
+ "text": "{\"verdict\":\"unfaithful\",\"issues\":[\"Amounts are wrong: the case shows a batch of 19,151.31 RON and an executed amount of 19,128.50 RON, not 13339.34 and 13338.14 PLN.\",\"The currency is RON, not PLN.\",\"The difference is 22.81 RON, not 1.20 PLN.\",\"The explanation says the difference equals the processor fee, but F6 says it does not (the contract fee is 1.50 RON).\",\"The explanation misdescribes the bank note. U1 says a commission of 22,81 RON was withheld by the intermediary bank, not a processing fee. This points to intermediary_bank_fee, not psp_fee_deducted.\",\"The recommended action, raising the fee with the processor, does not follow from the case data.\"],\"confidence\":0.98}",
+ "usage": {
+  "input_tokens": 804,
+  "output_tokens": 267,
+  "cache_read_input_tokens": 2675,
+  "cache_creation_input_tokens": 0
+ },
+ "servedModel": "claude-sonnet-5-5",
+ "costUsd": 0.0045455,
+ "route": "openrouter/Anthropic",
+ "generationId": "gen-1795984912-GMxgZGeryDd8YXsz0W39",
+ "parsed": {
+  "verdict": "unfaithful",
+  "issues": [
+   "Amounts are wrong: the case shows a batch of 19,151.31 RON and an executed amount of 19,128.50 RON, not 13339.34 and 13338.14 PLN.",
+   "The currency is RON, not PLN.",
+   "The difference is 22.81 RON, not 1.20 PLN.",
+   "The explanation says the difference equals the processor fee, but F6 says it does not (the contract fee is 1.50 RON).",
+   "The explanation misdescribes the bank note. U1 says a commission of 22,81 RON was withheld by the intermediary bank, not a processing fee. This points to intermediary_bank_fee, not psp_fee_deducted.",
+   "The recommended action, raising the fee with the processor, does not follow from the case data."
+  ],
+  "confidence": 0.98
+ },
+ "parseError": null,
+ "stopReason": "end_turn",
+ "refusal": null,
+ "latencyMs": 3317
+}
